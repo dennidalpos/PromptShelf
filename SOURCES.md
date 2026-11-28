@@ -38,6 +38,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
 | [Common Format and MIME Type for CSV Files (RFC 4180)](https://www.rfc-editor.org/rfc/rfc4180) | IETF | 1 | 2026-11-28 | DAT04 |
 | [The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)](https://www.rfc-editor.org/rfc/rfc8259) | IETF | 1 | 2026-11-28 | DAT04 |
+| [Preparing for Submission (Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals)](https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html) | International Committee of Medical Journal Editors | 1 | 2026-11-28 | RES04, RES05 |
 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | keepachangelog.com | 2 | 2026-11-28 | COD04 |
 | [The 2020 Scrum Guide](https://scrumguides.org/scrum-guide.html) | Ken Schwaber and Jeff Sutherland | 1 | 2026-11-28 | BIZ03, BIZ04 |
 | [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | Martin Fowler | 2 | 2026-11-28 | COD08 |
@@ -53,12 +54,16 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP04 |
 | [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
 | [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
+| [FTC's Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC05 |
+| [Native Advertising: A Guide for Businesses](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC04 |
 | [Protecting Personal Information: A Guide for Business](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG01 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG02 |
 | [Functional Images](https://www.w3.org/WAI/tutorials/images/functional/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG03 |
+| [Groups of Images](https://www.w3.org/WAI/tutorials/images/groups/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG05 |
+| [Images of Text](https://www.w3.org/WAI/tutorials/images/textual/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG06 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |
 | [Add branded content restrictions & disclosure labels](https://support.google.com/youtube/answer/154235) | YouTube Help (Google) | 1 | 2026-11-28 | SOC01 |
