@@ -45,11 +45,13 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Google Search Central | 1 | 2026-11-28 | MKT01 |
 | [Google Image SEO best practices](https://developers.google.com/search/docs/appearance/google-images) | Google Search Central | 1 | 2026-11-28 | MKT10 |
 | [Google Search's guidance about using generative AI content on your website](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) | Google Search Central | 1 | 2026-11-28 | MKT05 |
+| [How to specify a canonical URL with rel="canonical" and other methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) | Google Search Central | 1 | 2026-11-29 | MKT11 |
 | [How to Write Meta Descriptions](https://developers.google.com/search/docs/appearance/snippet) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [How To Write Reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-product-reviews) | Google Search Central | 1 | 2026-11-28 | MKT04 |
 | [Influencing Title Links in Google Search](https://developers.google.com/search/docs/appearance/title-link) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) | Google Search Central | 1 | 2026-11-28 | MKT09 |
 | [SEO link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | Google Search Central | 1 | 2026-11-28 | MKT07 |
+| [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) | Google Search Central | 1 | 2026-11-29 | MKT12 |
 | [URL structure best practices for Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure) | Google Search Central | 1 | 2026-11-28 | MKT08 |
 | [Being On-Call (Site Reliability Engineering book, chapter 11)](https://sre.google/sre-book/being-on-call/) | Google SRE | 1 | 2026-11-29 | BIZ11 |
 | [Eliminating Toil (Site Reliability Engineering book, chapter 5)](https://sre.google/sre-book/eliminating-toil/) | Google SRE | 1 | 2026-11-28 | BIZ07 |
