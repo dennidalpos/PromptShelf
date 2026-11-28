@@ -34,10 +34,14 @@ Every card is written from a page that was read in full on the date shown, and r
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Google Search Central | 1 | 2026-11-28 | MKT01 |
+| [Google Image SEO best practices](https://developers.google.com/search/docs/appearance/google-images) | Google Search Central | 1 | 2026-11-28 | MKT10 |
 | [Google Search's guidance about using generative AI content on your website](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) | Google Search Central | 1 | 2026-11-28 | MKT05 |
 | [How to Write Meta Descriptions](https://developers.google.com/search/docs/appearance/snippet) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [How To Write Reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-product-reviews) | Google Search Central | 1 | 2026-11-28 | MKT04 |
 | [Influencing Title Links in Google Search](https://developers.google.com/search/docs/appearance/title-link) | Google Search Central | 1 | 2026-11-28 | MKT03 |
+| [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) | Google Search Central | 1 | 2026-11-28 | MKT09 |
+| [SEO link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | Google Search Central | 1 | 2026-11-28 | MKT07 |
+| [URL structure best practices for Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure) | Google Search Central | 1 | 2026-11-28 | MKT08 |
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
