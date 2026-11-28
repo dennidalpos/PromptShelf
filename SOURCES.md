@@ -9,6 +9,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [AGENTS.md](https://agents.md/) | AGENTS.md, stewarded by the Agentic AI Foundation | 1 | 2026-11-28 | COD02 |
 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
 | [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
+| [Community Guidelines](https://bsky.social/about/support/community-guidelines) | Bluesky | 1 | 2026-11-28 | SOC08 |
 | [The PRISMA 2020 statement: an updated guideline for reporting systematic reviews](https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/) | BMJ 2021;372:n71 (Page et al.), via PubMed Central | 1 | 2026-11-28 | RES01, RES02 |
 | [C2PA and Content Credentials Explainer](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | C2PA | 1 | 2026-11-28 | IMG04 |
 | [Cochrane Handbook, Chapter 14](https://training.cochrane.org/handbook/current/chapter-14) | Cochrane | 1 | 2026-11-28 | RES03 |
@@ -50,6 +51,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Preparing for Submission (Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals)](https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html) | International Committee of Medical Journal Editors | 1 | 2026-11-28 | RES04, RES05 |
 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | keepachangelog.com | 2 | 2026-11-28 | COD04 |
 | [The 2020 Scrum Guide](https://scrumguides.org/scrum-guide.html) | Ken Schwaber and Jeff Sutherland | 1 | 2026-11-28 | BIZ03, BIZ04 |
+| [LinkedIn Professional Community Policies](https://www.linkedin.com/legal/professional-community-policies) | LinkedIn | 1 | 2026-11-28 | SOC07 |
 | [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | Martin Fowler | 2 | 2026-11-28 | COD08 |
 | [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) | Martin Fowler and Pramod Sadalage | 2 | 2026-11-28 | DAT01 |
 | [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/) | Nielsen Norman Group | 2 | 2026-11-28 | WRI04 |
@@ -84,6 +86,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Images of Text](https://www.w3.org/WAI/tutorials/images/textual/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG06 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |
+| [Spam policy](https://support.google.com/youtube/answer/2801973) | YouTube Help | 1 | 2026-11-28 | SOC06 |
 | [Add branded content restrictions & disclosure labels](https://support.google.com/youtube/answer/154235) | YouTube Help (Google) | 1 | 2026-11-28 | SOC01 |
 | [Disclosing use of GenAI content](https://support.google.com/youtube/answer/14328491) | YouTube Help (Google) | 1 | 2026-11-28 | SOC02 |
 | [About side conversations](https://support.zendesk.com/hc/en-us/articles/4408844206746-About-side-conversations) | Zendesk | 1 | 2026-11-28 | SUP02 |
