@@ -29,7 +29,11 @@ Every card is written from a page that was read in full on the date shown, and r
 | [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | GitHub Docs | 1 | 2026-11-28 | COD09 |
 | [Cross-references and linking](https://developers.google.com/style/link-text) | Google developer documentation style guide | 1 | 2026-11-28 | WRI07 |
 | [Headings and titles](https://developers.google.com/style/headings) | Google developer documentation style guide | 1 | 2026-11-28 | WRI05 |
+| [Lists](https://developers.google.com/style/lists) | Google developer documentation style guide | 1 | 2026-11-28 | WRI10 |
 | [Procedures](https://developers.google.com/style/procedures) | Google developer documentation style guide | 1 | 2026-11-28 | WRI06 |
+| [Tables](https://developers.google.com/style/tables) | Google developer documentation style guide | 1 | 2026-11-28 | WRI10 |
+| [Timeless documentation](https://developers.google.com/style/timeless-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI11 |
+| [Voice and tone](https://developers.google.com/style/tone) | Google developer documentation style guide | 1 | 2026-11-28 | WRI09 |
 | [Write inclusive documentation](https://developers.google.com/style/inclusive-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI08 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
@@ -47,6 +51,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Service Level Objectives (Site Reliability Engineering book, chapter 4)](https://sre.google/sre-book/service-level-objectives/) | Google SRE | 1 | 2026-11-28 | BIZ06 |
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
+| [Confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP08 |
+| [Error message](https://design-system.service.gov.uk/components/error-message/) | GOV.UK Design System | 1 | 2026-11-28 | SUP09 |
+| [Service unavailable pages](https://design-system.service.gov.uk/patterns/service-unavailable-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP10 |
+| [There is a problem with the service pages](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP10 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
 | [Clinical Trial Registration](https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES08 |
 | [Defining the Role of Authors and Contributors](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES06 |
@@ -63,9 +71,12 @@ Every card is written from a page that was read in full on the date shown, and r
 | [NIST AI RMF Playbook: Govern](https://airc.nist.gov/airmf-resources/playbook/govern/) | NIST | 1 | 2026-11-28 | BIZ05 |
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
+| [LLM02:2025 Sensitive Information Disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM09 |
 | [LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM05 |
 | [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM06 |
 | [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM07 |
+| [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM11 |
+| [LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM10 |
 | [LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM08 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
 | [PostgreSQL documentation: 11.2. Index Types](https://www.postgresql.org/docs/current/indexes-types.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT06 |
@@ -86,6 +97,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Start with Security: A Guide for Business](https://www.ftc.gov/business-guidance/resources/start-security-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG09 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
+| [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | W3C WAI | 1 | 2026-11-28 | IMG09 |
+| [Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | W3C WAI | 1 | 2026-11-28 | IMG09 |
+| [Decorative Images](https://www.w3.org/WAI/tutorials/images/decorative/) | W3C WAI Web Accessibility Tutorials | 1 | 2026-11-28 | IMG07 |
+| [Image Maps](https://www.w3.org/WAI/tutorials/images/imagemap/) | W3C WAI Web Accessibility Tutorials | 1 | 2026-11-28 | IMG08 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG02 |
 | [Functional Images](https://www.w3.org/WAI/tutorials/images/functional/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG03 |
