@@ -96,14 +96,17 @@ Every card is written from a page that was read in full on the date shown, and r
 | [PostgreSQL documentation: 11.8. Partial Indexes](https://www.postgresql.org/docs/current/indexes-partial.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
 | [PostgreSQL documentation: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT08 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
+| [Advertising FAQs: A Guide for Small Business](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business) | U.S. Federal Trade Commission | 1 | 2026-11-29 | LEG11 |
 | [Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP03 |
 | [Businessperson's Guide to Federal Warranty Law](https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP05, SUP06, SUP07 |
 | [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG03 |
 | [Children's Online Privacy Protection Rule: A Six-Step Compliance Plan for Your Business](https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-six-step-compliance-plan-your-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG06, LEG07, LEG08 |
+| [Complying with the Made in USA Standard](https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard) | U.S. Federal Trade Commission | 1 | 2026-11-29 | LEG10 |
 | [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP04 |
 | [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
 | [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
 | [FTC's Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC05 |
+| [Health Products Compliance Guidance](https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance) | U.S. Federal Trade Commission | 1 | 2026-11-29 | LEG12 |
 | [Native Advertising: A Guide for Businesses](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC04 |
 | [Protecting Personal Information: A Guide for Business](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG01 |
 | [Start with Security: A Guide for Business](https://www.ftc.gov/business-guidance/resources/start-security-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG09 |
