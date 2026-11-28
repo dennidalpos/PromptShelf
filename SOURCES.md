@@ -13,6 +13,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [C2PA and Content Credentials Explainer](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | C2PA | 1 | 2026-11-28 | IMG04 |
 | [Cochrane Handbook, Chapter 14](https://training.cochrane.org/handbook/current/chapter-14) | Cochrane | 1 | 2026-11-28 | RES03 |
 | [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) | conventionalcommits.org | 1 | 2026-11-28 | COD03 |
+| [dbt documentation: Add data tests to your DAG](https://docs.getdbt.com/docs/build/data-tests) | dbt Labs | 1 | 2026-11-28 | DAT09 |
 | [Explanation](https://diataxis.fr/explanation/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [How-to guides](https://diataxis.fr/how-to-guides/) | Diátaxis | 2 | 2026-11-28 | WRI02, WRI03 |
 | [Reference](https://diataxis.fr/reference/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
@@ -25,6 +26,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Data breaches: Data protection guide for small business](https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en) | European Data Protection Board | 1 | 2026-11-28 | LEG05 |
 | [Data Breach – Violazioni di dati personali](https://www.garanteprivacy.it/data-breach) | Garante per la protezione dei dati personali | 1 | 2026-11-28 | LEG05 |
 | [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | GitHub Docs | 1 | 2026-11-28 | COD09 |
+| [Cross-references and linking](https://developers.google.com/style/link-text) | Google developer documentation style guide | 1 | 2026-11-28 | WRI07 |
+| [Headings and titles](https://developers.google.com/style/headings) | Google developer documentation style guide | 1 | 2026-11-28 | WRI05 |
+| [Procedures](https://developers.google.com/style/procedures) | Google developer documentation style guide | 1 | 2026-11-28 | WRI06 |
+| [Write inclusive documentation](https://developers.google.com/style/inclusive-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI08 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
@@ -47,9 +52,18 @@ Every card is written from a page that was read in full on the date shown, and r
 | [NIST AI RMF Playbook: Govern](https://airc.nist.gov/airmf-resources/playbook/govern/) | NIST | 1 | 2026-11-28 | BIZ05 |
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
+| [LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM05 |
+| [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM06 |
+| [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM07 |
+| [LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM08 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
+| [PostgreSQL documentation: 11.2. Index Types](https://www.postgresql.org/docs/current/indexes-types.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT06 |
+| [PostgreSQL documentation: 11.3. Multicolumn Indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
+| [PostgreSQL documentation: 11.8. Partial Indexes](https://www.postgresql.org/docs/current/indexes-partial.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
+| [PostgreSQL documentation: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT08 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
 | [Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP03 |
+| [Businessperson's Guide to Federal Warranty Law](https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP05, SUP06, SUP07 |
 | [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG03 |
 | [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP04 |
 | [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
