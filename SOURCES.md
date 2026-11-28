@@ -9,6 +9,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [AGENTS.md](https://agents.md/) | AGENTS.md, stewarded by the Agentic AI Foundation | 1 | 2026-11-28 | COD02 |
 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
 | [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
+| [Prompting best practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct) | Anthropic (Claude Platform Docs) | 1 | 2026-11-29 | LLM12 |
 | [Community Guidelines](https://bsky.social/about/support/community-guidelines) | Bluesky | 1 | 2026-11-28 | SOC08 |
 | [The PRISMA 2020 statement: an updated guideline for reporting systematic reviews](https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/) | BMJ 2021;372:n71 (Page et al.), via PubMed Central | 1 | 2026-11-28 | RES01, RES02 |
 | [C2PA and Content Credentials Explainer](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | C2PA | 1 | 2026-11-28 | IMG04 |
@@ -60,9 +61,11 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
 | [Confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP08 |
+| [Contact a department or service team](https://design-system.service.gov.uk/patterns/contact-a-department-or-service-team/) | GOV.UK Design System | 1 | 2026-11-29 | SUP11 |
 | [Error message](https://design-system.service.gov.uk/components/error-message/) | GOV.UK Design System | 1 | 2026-11-28 | SUP09 |
 | [Service unavailable pages](https://design-system.service.gov.uk/patterns/service-unavailable-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP10 |
 | [There is a problem with the service pages](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) | GOV.UK Design System | 1 | 2026-11-28 | SUP10 |
+| [Planning and writing text messages and emails](https://www.gov.uk/service-manual/design/sending-emails-and-text-messages) | GOV.UK Service Manual | 1 | 2026-11-29 | SUP12 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
 | [Clinical Trial Registration](https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES08 |
 | [Defining the Role of Authors and Contributors](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES06 |
@@ -127,6 +130,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Groups of Images](https://www.w3.org/WAI/tutorials/images/groups/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG05 |
 | [Images of Text](https://www.w3.org/WAI/tutorials/images/textual/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG06 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
+| [Writing for Web Accessibility: Tips for Getting Started](https://www.w3.org/WAI/tips/writing/) | W3C Web Accessibility Initiative | 1 | 2026-11-29 | WRI12 |
 | [Copyright on YouTube](https://support.google.com/youtube/answer/2797466) | YouTube Help | 1 | 2026-11-28 | SOC10 |
 | [Impersonation policy](https://support.google.com/youtube/answer/2801947) | YouTube Help | 1 | 2026-11-28 | SOC09 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |
