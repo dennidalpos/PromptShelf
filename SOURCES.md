@@ -109,8 +109,11 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Start with Security: A Guide for Business](https://www.ftc.gov/business-guidance/resources/start-security-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG09 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
+| [Understanding Success Criterion 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) | W3C WAI | 1 | 2026-11-29 | IMG11 |
+| [Understanding Success Criterion 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | W3C WAI | 1 | 2026-11-29 | IMG10 |
 | [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | W3C WAI | 1 | 2026-11-28 | IMG09 |
 | [Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | W3C WAI | 1 | 2026-11-28 | IMG09 |
+| [Understanding Success Criterion 1.4.5: Images of Text](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html) | W3C WAI | 1 | 2026-11-29 | IMG12 |
 | [Decorative Images](https://www.w3.org/WAI/tutorials/images/decorative/) | W3C WAI Web Accessibility Tutorials | 1 | 2026-11-28 | IMG07 |
 | [Image Maps](https://www.w3.org/WAI/tutorials/images/imagemap/) | W3C WAI Web Accessibility Tutorials | 1 | 2026-11-28 | IMG08 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
