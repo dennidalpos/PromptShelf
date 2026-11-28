@@ -36,6 +36,8 @@
 "thCat":"Ambito",
 "thCnt":"Prompt",
 "tCopyP":"Prompt copiato",
+"modeAl":"Modalità prompt","modeFill":"Con segnaposto","modeAuto":"Autosufficiente",
+"autoNote":"Modalità autosufficiente: non c'è nulla da compilare. Il prompt copiato dice al modello di chiederti i dati necessari, uno alla volta. Il testo copiato è sempre in inglese.",
 "tCopyC":"Codice copiato",
 "tDl":"Scaricato {n}",
 "navPrompts":"Prompt",

@@ -34,6 +34,9 @@ function copy(text,msg){(navigator.clipboard?navigator.clipboard.writeText(text)
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1400)}
 function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();
  const x=$('#exp');if(x)x.open=false;toast(t('tDl',{n:name}))}
+/* prompt mode: 'fill' (user fills placeholders) | 'auto' (self-contained, the model asks for the data) */
+const modeGet=()=>{try{return localStorage.getItem('pa-mode')==='auto'?'auto':'fill'}catch(e){return'fill'}};
+const modeSet=m=>{try{localStorage.setItem('pa-mode',m)}catch(e){}};
 const mob=()=>matchMedia('(max-width:800px)').matches;
 const makeStore=key=>({get(){try{return JSON.parse(sessionStorage.getItem(key)||'{}')}catch(e){return{}}},set(v){try{sessionStorage.setItem(key,JSON.stringify(v))}catch(e){}}});
 

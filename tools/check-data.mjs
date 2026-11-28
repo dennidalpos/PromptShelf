@@ -45,6 +45,7 @@ for(const p of P){const w=m=>err(`${p.code}: ${m}`);
  for(const k of ph.blocks)if(!fk.includes(k))w(`block {{#${k}}} has no field`);
  for(const f of p.fields||[]){if(!ph.vars.has(f.key)&&!ph.blocks.has(f.key))w(`field ${f.key} is never used in the body`);
   if(f.required&&ph.blocks.has(f.key))w(`field ${f.key} is required but sits in an optional block`)}
+ if(/\{\{|\}\}/.test(TPL.standalone(p)))w('self-contained version still contains {{ }}');
  if(p.custom!==undefined&&typeof p.custom!=='boolean')w('"custom" must be true or false');
  if(/\{\{custom\}\}/.test(p.body||''))w('the standard "custom" field is appended automatically; do not use it in the body');
  /* sources: every card needs at least one, with the section read and what it was used for */

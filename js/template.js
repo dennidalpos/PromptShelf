@@ -21,5 +21,15 @@ const TPL=(()=>{
  function build(card,values){let o=fill(card.body,values);const c=card.custom?val(values,RESERVED):'';
   if(c)o=o.trimEnd()+`\n\n<custom_directives>\n${c}\n</custom_directives>\n`;return o}
  const missing=(card,values)=>(card.fields||[]).filter(f=>f.required&&!val(values,f.key)).map(f=>f.key);
- return{KEY,RESERVED,placeholders,fill,fieldsOf,build,missing}})();
+ /* self-contained version (English): no placeholder left to fill. The prompt makes the model ask for each field first,
+    then run the task with the answers in place of the ‹Label› markers. */
+ function standalone(card){
+  const lab=new Map((card.fields||[]).map(f=>[f.key,f.label]));
+  const items=(card.fields||[]).map((f,i)=>{const opt=f.type==='select'&&f.options?` Choose one of: ${f.options.join(' / ')}.`:'';
+   return `${i+1}. ${f.label} (${f.required?'required':'optional'})${f.hint?`: ${f.hint}`:''}${opt}`});
+  if(card.custom)items.push(`${items.length+1}. Custom directives (optional): any extra rules or constraints I want applied.`);
+  const body=card.body.replace(blockRe(),(_,k,inner)=>inner).replace(varRe(),(_,k)=>`‹${lab.get(k)||k}›`).trim();
+  const tail=(card.custom?'\nIf I give custom directives, apply them as well.':'')+'\nA part of the task that depends on an optional item I left empty must be omitted.';
+  return `Before doing the task below, collect the information you need. Ask me for the following items one at a time, wait for each answer, and do not invent missing details. If I say to skip an optional item, move on.\n\n${items.join('\n')}\n\nWhen you have the answers, perform the task, using my answers wherever a ‹Label› marker appears.${tail}\n\n---\n\n${body}\n`}
+ return{KEY,RESERVED,placeholders,fill,fieldsOf,build,missing,standalone}})();
 if(typeof module!=='undefined')module.exports=TPL;

@@ -36,6 +36,8 @@
 "thCat":"Domain",
 "thCnt":"Prompts",
 "tCopyP":"Prompt copied",
+"modeAl":"Prompt mode","modeFill":"With placeholders","modeAuto":"Self-contained",
+"autoNote":"Self-contained mode: nothing to fill in. The copied prompt tells the model to ask you for the data it needs, one item at a time. The copied text is always in English.",
 "tCopyC":"Code copied",
 "tDl":"Downloaded {n}",
 "navPrompts":"Prompts",

@@ -24,5 +24,10 @@ t('fieldsOf adds the standard field',()=>{
  assert.deepEqual(TPL.fieldsOf({fields:[{key:'a'}],custom:true}).map(f=>f.key),['a','custom']);assert.deepEqual(TPL.fieldsOf({fields:[{key:'a'}]}).map(f=>f.key),['a']);assert.deepEqual(TPL.fieldsOf({}).length,0)});
 t('missing lists empty required fields',()=>{
  const c={fields:[{key:'a',required:true},{key:'b',required:true},{key:'c'}]};assert.deepEqual(TPL.missing(c,{a:'x',c:''}),['b'])});
+t('standalone has no placeholders and lists every field',()=>{
+ const c={body:'Do {{a}}.\n{{#b}}Goal: {{b}}\n{{/b}}Mode {{m}}.',fields:[{key:'a',label:'Task',hint:'what',required:true},{key:'b',label:'Goal',required:false},{key:'m',label:'Mode',type:'select',options:['x','y'],required:true}],custom:true};
+ const s=TPL.standalone(c);assert.ok(!/\{\{|\}\}/.test(s));
+ for(const x of ['1. Task (required): what','2. Goal (optional)','Choose one of: x / y','4. Custom directives (optional)','Do ‹Task›.','Goal: ‹Goal›','Mode ‹Mode›.'])assert.ok(s.includes(x),x);
+ assert.ok(!TPL.standalone({...c,custom:false}).includes('Custom directives'))});
 
 if(!process.exitCode)console.log(`${n} tests passed`);

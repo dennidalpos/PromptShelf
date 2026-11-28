@@ -56,13 +56,15 @@ function fieldHtml(p,f){const id='f_'+f.key,h=fhint(p,f);
 function open(code){const p=byCode[code];if(!p){home();return}
  sel=code;updateSel();document.body.classList.add('view-detail');
  const rel=(p.related||[]).filter(c=>byCode[c]).map(c=>`<a class="rel" href="${HP}${c}">${c}</a>`).join('');
- const D2=$('#det'),tb=LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
+ const auto=modeGet()==='auto';/* self-contained: no form, the copied prompt asks the user for the data */
+ const D2=$('#det'),tb=!auto&&LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=auto?[]:TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
  const all0=vstore.get(),vals=all0[code]&&typeof all0[code]==='object'?all0[code]:{};
  /* what the page shows: translated template when available, required fields not yet filled appear as ‹Label› */
- const shown=()=>{const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
+ const shown=()=>{if(auto)return TPL.standalone(p);const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
  D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${p.code}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
  <article class="doc in"><h2 id="dt" tabindex="-1">${esc(lp(p,'summary'))}</h2><div class="tags">${tagsOf(p)}<span class="tag">${esc(lc(p.category))}</span></div>
  ${has?`<section class="build" aria-labelledby="bh"><h3 id="bh">${t('buildH')}</h3><p class="muted">${t('buildP')}</p><form id="ff" autocomplete="off">${FL.map(f=>fieldHtml(p,f)).join('')}</form><button id="fx" class="ghost">${t('fldClear')}</button></section>`:''}
+ ${auto?`<p class="muted">${t('autoNote')}</p>`:''}
  ${tb?`<p class="muted tr">${t('trNote')} <button class="lk" id="to">${t('trShowEn')}</button></p>`:''}
  <h3>${t('previewH')}</h3><pre id="bd" lang="${tb?LANG:'en'}"></pre>
  ${rel?`<h3>${t('rel')}</h3><div class="chips">${rel}</div>`:''}
@@ -76,7 +78,8 @@ function open(code){const p=byCode[code];if(!p){home();return}
   $('#fx').onclick=()=>{for(const k of Object.keys(vals))delete vals[k];for(const f of FL){const el=$('#f_'+f.key);el.value='';el.removeAttribute('aria-invalid')}save();upd();const first=$('#f_'+FL[0].key);if(first)first.focus()};
   $('#ct').onclick=()=>{const v={};for(const f of FL)v[f.key]=`[${f.standard?'Custom directives':f.label}]`;copy(TPL.build(p,v),t('tCopyT'))}}
  /* the copied prompt is always built from the English original */
- $('#cp').onclick=()=>{const m=has?TPL.missing(p,vals):[];
+ $('#cp').onclick=()=>{if(auto){copy(TPL.standalone(p),t('tCopyP'));return}
+  const m=has?TPL.missing(p,vals):[];
   if(m.length){toast(t('tFillReq'));for(const k of m)$('#f_'+k).setAttribute('aria-invalid','true');$('#f_'+m[0]).focus();return}
   copy(TPL.build(p,vals),t('tCopyP'))};
  if(tb)$('#to').onclick=()=>{showEn=!showEn;upd();bd.lang=showEn?'en':LANG;$('#to').textContent=t(showEn?'trShowTr':'trShowEn')};
@@ -122,6 +125,9 @@ $('#rs').onclick=()=>{$('#q').value='';['#fc','#fm','#fp'].forEach(s=>$(s).value
 $('#ft').onclick=()=>{const o=$('#flt').classList.toggle('open');$('#ft').setAttribute('aria-expanded',o)};
 $('#dm').onclick=()=>dl('prompts-archive.md',D.prompts.map(p=>p.body.trim()).join('\n\n---\n\n'),'text/markdown');
 $('#dj').onclick=()=>dl('prompts-archive.json',JSON.stringify(D.prompts.map(({_h,_b,_s,...p})=>p),null,1),'application/json');
+const syncMode=()=>{const a=modeGet()==='auto';$('#mfill').setAttribute('aria-pressed',!a);$('#mauto').setAttribute('aria-pressed',a)};
+for(const [id,m] of [['#mfill','fill'],['#mauto','auto']])$(id).onclick=()=>{if(modeGet()===m)return;modeSet(m);syncMode();if(sel&&byCode[sel])open(sel)};
+syncMode();
 buildSel();
 const st=store.get();if(st.q)$('#q').value=st.q;['c','m','p'].forEach(k=>{if(st[k])$('#f'+k).value=st[k]});
 render();home();

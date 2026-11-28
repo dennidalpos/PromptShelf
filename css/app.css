@@ -20,6 +20,8 @@ select,button,summary.btn{padding:7px 11px;border:1px solid var(--bd);border-rad
 button:hover,select:hover,summary.btn:hover{border-color:var(--mu)}
 button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}button.p:hover{filter:brightness(1.08)}
 button.ghost{border-color:transparent;background:none;color:var(--ac)}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600;position:relative}
 .filters{margin-top:10px}#ft,.mo{display:none}
 #rs[hidden]{display:none}
 .exp{position:relative}.exp summary{list-style:none}.exp summary::-webkit-details-marker{display:none}
