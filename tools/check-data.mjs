@@ -62,8 +62,18 @@ for(const d of D.directives){
  if(!D.categories.includes(d.cat))err(`${d.id}: unknown category ${d.cat}`);
  if(!['must','should'].includes(d.sev))err(`${d.id}: bad severity ${d.sev}`);
  if(!d.text||!d.text.trim())err(`${d.id}: empty text`);
- if(!d.src||!d.src.length)err(`${d.id}: no source`);
- for(const k of d.src||[])if(!D.sources[k])err(`${d.id}: unknown source ${k}`);
+ if(!Array.isArray(d.src)||!d.src.length)err(`${d.id}: no source`);
+ else{
+  const seen=new Set();
+  for(const source of d.src){
+   const {id,section,claim}=source||{};
+   if(typeof id!=='string'||!Object.hasOwn(D.sources,id))err(`${d.id}: unknown source ${id}`);
+   if(seen.has(id))err(`${d.id}: duplicate source ${id}`);
+   seen.add(id);
+   if(typeof section!=='string'||!section.trim())err(`${d.id}: source ${id} requires a section`);
+   if(typeof claim!=='string'||claim.trim().length<20||claim.length>500)err(`${d.id}: source ${id} requires a paraphrased claim (20–500 characters)`);
+  }
+ }
  for(const q of d.profiles||[])if(!prof.has(q))err(`${d.id}: unknown profile ${q}`);
  const fm=new Set(D.formats.map(f=>f.id));for(const f of d.fmt||[])if(!fm.has(f))err(`${d.id}: unknown format ${f}`)}
 for(const f of D.formats)if(!D.sources[f.ref])err(`format ${f.id}: unknown ref ${f.ref}`);

@@ -47,7 +47,7 @@ function renderDirs(){
  h+=`<div class="tb"><h2>${esc(CAT?lc(CAT):t('agAllCats'))}</h2><span class="muted">${t('agSel',{n:selIn(list),t:list.length})}</span><button id="all">${t(allOn?'agUnselectAll':'agSelectAll')}</button></div>`;
  for(const c of cats){const items=inCat(c);if(!CAT)h+=`<h3 class="cat" style="margin:18px 0 4px">${esc(lc(c))}</h3>`;
   for(const d of items){const on=ok(d);
-   const srcs=d.src.map(k=>`<a class="rel" href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join('');
+   const srcs=d.src.map(({id})=>`<a class="rel" href="${esc(S[id][1])}" target="_blank" rel="noopener">${esc(S[id][0])}</a>`).join('');
    h+=`<div class="dr${on?'':' off'}"><input type="checkbox" id="c_${d.id}" data-id="${d.id}" ${SEL.has(d.id)&&on?'checked':''} ${on?'':'disabled'}>
    <label for="c_${d.id}">${esc(ld(d))}</label>
    <div class="meta2"><span class="tag ${d.sev}">${esc(t('sev_'+d.sev))}</span>${d.fmt?`<span class="tag">${esc(t('agFmtOnly',{f:d.fmt.join(', ')}))}</span>`:''}${srcs}</div></div>`}}
@@ -61,7 +61,7 @@ function build(){
  for(const c of D.categories){
   const rows=items.filter(d=>d.cat===c).sort((a,b)=>(a.sev==='must'?0:1)-(b.sev==='must'?0:1));
   if(!rows.length)continue;
-  o+=`\n## ${c}\n\n`+rows.map(d=>'- '+d.text+(REFS?' ('+d.src.map(k=>`[${S[k][0]}](${S[k][1]})`).join('; ')+')':'')).join('\n')+'\n'}
+  o+=`\n## ${c}\n\n`+rows.map(d=>'- '+d.text+(REFS?' ('+d.src.map(({id})=>`[${S[id][0]}](${S[id][1]})`).join('; ')+')':'')).join('\n')+'\n'}
  return o}
 
 function renderPreview(){

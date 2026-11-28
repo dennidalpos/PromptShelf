@@ -10,6 +10,8 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
 | [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
 | [The PRISMA 2020 statement: an updated guideline for reporting systematic reviews](https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/) | BMJ 2021;372:n71 (Page et al.), via PubMed Central | 1 | 2026-11-28 | RES01, RES02 |
+| [C2PA and Content Credentials Explainer](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | C2PA | 1 | 2026-11-28 | IMG04 |
+| [Cochrane Handbook, Chapter 14](https://training.cochrane.org/handbook/current/chapter-14) | Cochrane | 1 | 2026-11-28 | RES03 |
 | [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) | conventionalcommits.org | 1 | 2026-11-28 | COD03 |
 | [Explanation](https://diataxis.fr/explanation/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [How-to guides](https://diataxis.fr/how-to-guides/) | Diátaxis | 2 | 2026-11-28 | WRI02, WRI03 |
@@ -18,7 +20,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Tutorials](https://diataxis.fr/tutorials/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [Plain language guide: Principles](https://digital.gov/guides/plain-language/principles/) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
 | [Plain language guide: Writing](https://digital.gov/guides/plain-language/writing) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
+| [Principles of the GDPR](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en) | European Commission | 1 | 2026-11-28 | LEG04 |
 | [Article 50: Transparency obligations for providers and deployers of certain AI systems](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) | European Commission, AI Act Service Desk | 1 | 2026-11-28 | LLM04 |
+| [Data breaches: Data protection guide for small business](https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en) | European Data Protection Board | 1 | 2026-11-28 | LEG05 |
+| [Data Breach – Violazioni di dati personali](https://www.garanteprivacy.it/data-breach) | Garante per la protezione dei dati personali | 1 | 2026-11-28 | LEG05 |
 | [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | GitHub Docs | 1 | 2026-11-28 | COD09 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
@@ -38,6 +43,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | Martin Fowler | 2 | 2026-11-28 | COD08 |
 | [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) | Martin Fowler and Pramod Sadalage | 2 | 2026-11-28 | DAT01 |
 | [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/) | Nielsen Norman Group | 2 | 2026-11-28 | WRI04 |
+| [NIST AI RMF Playbook: Govern](https://airc.nist.gov/airmf-resources/playbook/govern/) | NIST | 1 | 2026-11-28 | BIZ05 |
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
@@ -52,5 +58,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG02 |
 | [Functional Images](https://www.w3.org/WAI/tutorials/images/functional/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG03 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
+| [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |
 | [Add branded content restrictions & disclosure labels](https://support.google.com/youtube/answer/154235) | YouTube Help (Google) | 1 | 2026-11-28 | SOC01 |
 | [Disclosing use of GenAI content](https://support.google.com/youtube/answer/14328491) | YouTube Help (Google) | 1 | 2026-11-28 | SOC02 |
+| [About side conversations](https://support.zendesk.com/hc/en-us/articles/4408844206746-About-side-conversations) | Zendesk | 1 | 2026-11-28 | SUP02 |
