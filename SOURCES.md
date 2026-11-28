@@ -22,6 +22,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Tutorials](https://diataxis.fr/tutorials/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [Plain language guide: Principles](https://digital.gov/guides/plain-language/principles/) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
 | [Plain language guide: Writing](https://digital.gov/guides/plain-language/writing) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
+| [Discord Community Guidelines](https://discord.com/guidelines) | Discord | 1 | 2026-11-28 | SOC11, SOC12 |
 | [Principles of the GDPR](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en) | European Commission | 1 | 2026-11-28 | LEG04 |
 | [Article 50: Transparency obligations for providers and deployers of certain AI systems](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) | European Commission, AI Act Service Desk | 1 | 2026-11-28 | LLM04 |
 | [Data breaches: Data protection guide for small business](https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en) | European Data Protection Board | 1 | 2026-11-28 | LEG05 |
@@ -110,6 +111,8 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Groups of Images](https://www.w3.org/WAI/tutorials/images/groups/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG05 |
 | [Images of Text](https://www.w3.org/WAI/tutorials/images/textual/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG06 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
+| [Copyright on YouTube](https://support.google.com/youtube/answer/2797466) | YouTube Help | 1 | 2026-11-28 | SOC10 |
+| [Impersonation policy](https://support.google.com/youtube/answer/2801947) | YouTube Help | 1 | 2026-11-28 | SOC09 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973) | YouTube Help | 1 | 2026-11-28 | SOC06 |
 | [Add branded content restrictions & disclosure labels](https://support.google.com/youtube/answer/154235) | YouTube Help (Google) | 1 | 2026-11-28 | SOC01 |
