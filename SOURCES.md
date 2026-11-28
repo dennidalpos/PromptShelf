@@ -51,7 +51,9 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) | Google Search Central | 1 | 2026-11-28 | MKT09 |
 | [SEO link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | Google Search Central | 1 | 2026-11-28 | MKT07 |
 | [URL structure best practices for Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure) | Google Search Central | 1 | 2026-11-28 | MKT08 |
+| [Being On-Call (Site Reliability Engineering book, chapter 11)](https://sre.google/sre-book/being-on-call/) | Google SRE | 1 | 2026-11-29 | BIZ11 |
 | [Eliminating Toil (Site Reliability Engineering book, chapter 5)](https://sre.google/sre-book/eliminating-toil/) | Google SRE | 1 | 2026-11-28 | BIZ07 |
+| [Monitoring Distributed Systems (Site Reliability Engineering book, chapter 6)](https://sre.google/sre-book/monitoring-distributed-systems/) | Google SRE | 1 | 2026-11-29 | BIZ10, BIZ12 |
 | [Service Level Objectives (Site Reliability Engineering book, chapter 4)](https://sre.google/sre-book/service-level-objectives/) | Google SRE | 1 | 2026-11-28 | BIZ06 |
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
