@@ -42,7 +42,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
+| [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG03 |
+| [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
 | [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
+| [Protecting Personal Information: A Guide for Business](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG01 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
