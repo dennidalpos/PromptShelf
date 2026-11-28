@@ -36,9 +36,12 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Timeless documentation](https://developers.google.com/style/timeless-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI11 |
 | [Voice and tone](https://developers.google.com/style/tone) | Google developer documentation style guide | 1 | 2026-11-28 | WRI09 |
 | [Write inclusive documentation](https://developers.google.com/style/inclusive-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI08 |
+| [Handling pushback in code reviews](https://google.github.io/eng-practices/review/reviewer/pushback.html) | Google Engineering Practices | 1 | 2026-11-29 | COD12 |
+| [How to write code review comments](https://google.github.io/eng-practices/review/reviewer/comments.html) | Google Engineering Practices | 1 | 2026-11-29 | COD10 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
+| [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) | Google Engineering Practices | 1 | 2026-11-29 | COD11 |
 | [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Google Search Central | 1 | 2026-11-28 | MKT01 |
 | [Google Image SEO best practices](https://developers.google.com/search/docs/appearance/google-images) | Google Search Central | 1 | 2026-11-28 | MKT10 |
 | [Google Search's guidance about using generative AI content on your website](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) | Google Search Central | 1 | 2026-11-28 | MKT05 |
