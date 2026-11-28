@@ -9,6 +9,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [AGENTS.md](https://agents.md/) | AGENTS.md, stewarded by the Agentic AI Foundation | 1 | 2026-11-28 | COD02 |
 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
 | [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
+| [The PRISMA 2020 statement: an updated guideline for reporting systematic reviews](https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/) | BMJ 2021;372:n71 (Page et al.), via PubMed Central | 1 | 2026-11-28 | RES01, RES02 |
 | [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) | conventionalcommits.org | 1 | 2026-11-28 | COD03 |
 | [Explanation](https://diataxis.fr/explanation/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [How-to guides](https://diataxis.fr/how-to-guides/) | Diátaxis | 2 | 2026-11-28 | WRI02, WRI03 |
