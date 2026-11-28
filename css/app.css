@@ -35,7 +35,7 @@ main{display:grid;grid-template-columns:minmax(320px,440px) 1fr;height:calc(100d
 .sm{min-width:0}.ct{display:block;color:var(--mu);font-size:12px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tag{font:600 12px/1.6 var(--mono);padding:0 8px;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);color:var(--mu);white-space:nowrap}
-.read{color:var(--ok)}.write{color:var(--wr)}.verify{color:var(--vf)}.dest{color:var(--dg);background:color-mix(in srgb,var(--dg) 10%,transparent)}
+.k-analyze,.k-plan{color:var(--ok)}.k-create,.k-build{color:var(--wr)}.k-review{color:var(--vf)}.e-edits{color:var(--wr)}.dest{color:var(--dg);background:color-mix(in srgb,var(--dg) 10%,transparent)}
 .bar{position:sticky;top:0;z-index:3;display:flex;gap:8px;align-items:center;padding:10px 24px;background:var(--pn);border-bottom:1px solid var(--bd)}
 .bar .big{font-size:16px;margin-right:auto}
 .doc{padding:20px 24px 48px;max-width:900px}
@@ -66,6 +66,17 @@ kbd{font:600 12px var(--mono);border:1px solid var(--bd);border-bottom-width:2px
  .top{gap:8px}h1{flex:1}h1 small{display:block;margin:4px 0 0}.top .sw{order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.doc.in{animation:none}#toast{transition:none}}
+/* prompt builder: fields of a card */
+.build{margin:20px 0 4px;padding:16px 18px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.build h3{margin:0 0 4px}.build>p{margin:0 0 12px}
+.fl{display:grid;gap:4px;margin:0 0 14px}
+.fl label{font-weight:600}.rq{font-weight:400;color:var(--mu);font-size:12px}
+.fl input,.fl textarea,.fl select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);color:var(--tx);font:inherit}
+.fl textarea{font-family:var(--mono);font-size:13px;resize:vertical;min-height:90px}
+.fl input:focus-visible,.fl textarea:focus-visible,.fl select:focus-visible{outline-offset:0;border-color:var(--ac)}
+.fl [aria-invalid=true]{border-color:var(--dg);box-shadow:0 0 0 1px var(--dg)}
+.fl small{font-size:12px}
+.src{display:grid;gap:2px;margin:0 0 10px}.src .muted{font-size:12px}
 /* shared nav */
 .nav{display:flex;gap:4px}
 .nav a{padding:6px 10px;border-radius:8px;color:var(--mu);text-decoration:none;font-weight:600}

@@ -1,19 +1,25 @@
-/* View: prompt archive (data: App.data.prompts, translations: I18N[lang].prompts) */
+/* View: prompt archive (data: App.data.prompts, translations: I18N[lang].prompts).
+   A card may declare input fields; the detail view builds the finished prompt from them (see js/template.js). */
 App.view('prompts',D=>{
-const byCode=Object.fromEntries(D.prompts.map(p=>[p.code,p]));
+const byCode=Object.fromEntries(D.prompts.map(p=>[p.code,p])),SRC=D.sources||{};
 /* display text: translated if available, else the English canonical one */
 const lp=(p,f)=>loc('prompts',p.code,f,p[f]),lc=locCat;
+const tr=p=>I18N[LANG]?.prompts?.[p.code]?.fields||{};
+const flabel=(p,f)=>f.standard?t('fldCustom'):(tr(p)[f.key]?.label??f.label);
+const fhint=(p,f)=>f.standard?t('fldCustomHint'):(tr(p)[f.key]?.hint??f.hint??'');
+const fopt=(p,f,i)=>tr(p)[f.key]?.options?.[i]??f.options[i];
 /* search index: English + current language */
-function index(){D.prompts.forEach(p=>{p._h=(p.code+' '+p.summary+' '+p.example+' '+p.requires+' '+p.category+' '+p.pack+' '+lp(p,'summary')+' '+lp(p,'example')+' '+lp(p,'requires')+' '+lc(p.category)).toLowerCase();p._b=(p.body+' '+lp(p,'body')).toLowerCase();p._s=lp(p,'summary').toLowerCase()})}
+function index(){D.prompts.forEach(p=>{p._h=(p.code+' '+p.summary+' '+p.category+' '+p.domain+' '+lp(p,'summary')+' '+lc(p.category)+' '+locEnum('domain',p.domain)).toLowerCase();p._b=(p.body+' '+lp(p,'body')).toLowerCase();p._s=lp(p,'summary').toLowerCase()})}
 index();
 const cats=[...new Set(D.prompts.map(p=>p.category))];
-const packs=[...new Set(D.prompts.map(p=>p.pack))];
+const kinds=['analyze','plan','create','build','review'].filter(k=>D.prompts.some(p=>p.kind===k));
+const doms=D.domains.filter(d=>D.prompts.some(p=>p.domain===d));
 function buildSel(){const v={c:$('#fc').value,m:$('#fm').value,p:$('#fp').value};
  $('#fc').innerHTML=`<option value="">${t('allCat')}</option>`+cats.map(c=>`<option value="${esc(c)}">${esc(lc(c))}</option>`).join('');
- $('#fm').innerHTML=`<option value="">${t('allMode')}</option>`+['read','write','verify'].map(m=>`<option value="${m}">${esc(locEnum('mode',m))}</option>`).join('');
- $('#fp').innerHTML=`<option value="">${t('allPack')}</option>`+packs.map(c=>`<option value="${esc(c)}">${esc(locEnum('pack',c))}</option>`).join('');
+ $('#fm').innerHTML=`<option value="">${t('allKind')}</option>`+kinds.map(m=>`<option value="${m}">${esc(locEnum('kind',m))}</option>`).join('');
+ $('#fp').innerHTML=`<option value="">${t('allDomain')}</option>`+doms.map(c=>`<option value="${esc(c)}">${esc(locEnum('domain',c))}</option>`).join('');
  $('#fc').value=v.c;$('#fm').value=v.m;$('#fp').value=v.p}
-const store=makeStore('pa');
+const store=makeStore('pa'),vstore=makeStore('pa-fld');/* vstore: field values per card, this tab only, never in the URL */
 let sel=null,kb=false;
 function score(p,q){q=q.toLowerCase().trim();if(!q)return 1;let s=0;const c=p.code.toLowerCase();
  if(c===q)return 1000;if(c.startsWith(q))s+=500;
@@ -23,9 +29,9 @@ function score(p,q){q=q.toLowerCase().trim();if(!q)return 1;let s=0;const c=p.co
 function hl(t,q){t=String(t);const ts=q.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ts.length)return esc(t);
  return t.split(new RegExp('('+ts.join('|')+')','ig')).map((s,i)=>i%2?'<mark>'+esc(s)+'</mark>':esc(s)).join('')}
 const F=()=>({c:$('#fc').value,m:$('#fm').value,p:$('#fp').value});
-function filtered(q){const f=F();return D.prompts.map(p=>[p,score(p,q)]).filter(([p,s])=>s&&(!f.c||p.category===f.c)&&(!f.m||p.mode===f.m)&&(f.p?p.pack===f.p:p.pack!=='internal'))}
-const pool=()=>{const f=F();return D.prompts.filter(p=>f.p?p.pack===f.p:p.pack!=='internal')};
-const tagsOf=p=>`<span class="tag ${p.mode}">${esc(locEnum('mode',p.mode))}</span>${p.destructive?`<span class="tag dest">${t('dest')}</span>`:''}`;
+function filtered(q){const f=F();return D.prompts.map(p=>[p,score(p,q)]).filter(([p,s])=>s&&(!f.c||p.category===f.c)&&(!f.m||p.kind===f.m)&&(!f.p||p.domain===f.p))}
+const pool=()=>D.prompts;
+const tagsOf=p=>`<span class="tag k-${esc(p.kind)}">${esc(locEnum('kind',p.kind))}</span>${p.effect==='edits'?`<span class="tag e-edits">${t('eff_edits')}</span>`:''}${p.effect==='destructive'?`<span class="tag dest">${t('dest')}</span>`:''}`;
 function chrome(){const f=F(),q=$('#q').value.trim(),n=[f.c,f.m,f.p].filter(Boolean).length+(q?1:0);
  $('#rs').hidden=!n;$('#ft').textContent=n?t('filtersN',{n}):t('filters');store.set({q:$('#q').value,...f})}
 function render(){const q=$('#q').value;const r=filtered(q);if(q.trim())r.sort((a,b)=>b[1]-a[1]);
@@ -41,26 +47,47 @@ function rove(){const all=[...$('#list').querySelectorAll('.it')];all.forEach(x=
 function updateSel(){document.querySelectorAll('#list .it').forEach(x=>{const on=x.dataset.c===sel;x.classList.toggle('sel',on);x.setAttribute('aria-selected',on)});rove()}
 const HP='#/prompts/';
 function go(code){if(location.hash===HP+code)open(code);else location.hash=HP+code}
+const srcs=p=>(p.sources||[]).map(s=>{const r=SRC[s.id];return r?`<div class="src"><a class="rel" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="muted">· ${esc(r.publisher)}</span><span class="muted">${t('secLbl')}: ${esc(s.section)}</span><span class="muted">${t('claimLbl')}: ${esc(s.claim)}</span></div>`:''}).join('')||`<span class="muted">${t('noSrc')}</span>`;
+function fieldHtml(p,f){const id='f_'+f.key,h=fhint(p,f);
+ const ctl=f.type==='select'?`<select id="${id}" data-k="${f.key}"><option value="">${esc(t('fldPick'))}</option>${f.options.map((o,i)=>`<option value="${esc(o)}">${esc(fopt(p,f,i))}</option>`).join('')}</select>`
+  :f.type==='text'?`<input id="${id}" data-k="${f.key}" type="text" autocomplete="off">`
+  :`<textarea id="${id}" data-k="${f.key}" rows="${f.standard?3:6}"></textarea>`;
+ return `<div class="fl"><label for="${id}">${esc(flabel(p,f))}${f.required?` <span class="rq">· ${t('fldReq')}</span>`:''}</label>${ctl}${h?`<small id="h_${f.key}" class="muted">${esc(h)}</small>`:''}</div>`}
 function open(code){const p=byCode[code];if(!p){home();return}
  sel=code;updateSel();document.body.classList.add('view-detail');
  const rel=(p.related||[]).filter(c=>byCode[c]).map(c=>`<a class="rel" href="${HP}${c}">${c}</a>`).join('');
- const D2=$('#det');const tb=LANG!=='en'?loc('prompts',p.code,'body',''):'';let showEn=false;
- D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${p.code}</span><button id="cc">${t('copyCode')}</button><button class="p" id="cp">${t('copyPrompt')}</button></div>
+ const D2=$('#det'),tb=LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
+ const all0=vstore.get(),vals=all0[code]&&typeof all0[code]==='object'?all0[code]:{};
+ /* what the page shows: translated template when available, required fields not yet filled appear as ‹Label› */
+ const shown=()=>{const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
+ D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${p.code}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
  <article class="doc in"><h2 id="dt" tabindex="-1">${esc(lp(p,'summary'))}</h2><div class="tags">${tagsOf(p)}<span class="tag">${esc(lc(p.category))}</span></div>
- <dl class="facts"><dt>${t('req')}</dt><dd>${esc(lp(p,'requires'))}</dd><dt>${t('ex')}</dt><dd>${esc(lp(p,'example'))}</dd></dl>
+ ${has?`<section class="build" aria-labelledby="bh"><h3 id="bh">${t('buildH')}</h3><p class="muted">${t('buildP')}</p><form id="ff" autocomplete="off">${FL.map(f=>fieldHtml(p,f)).join('')}</form><button id="fx" class="ghost">${t('fldClear')}</button></section>`:''}
  ${tb?`<p class="muted tr">${t('trNote')} <button class="lk" id="to">${t('trShowEn')}</button></p>`:''}
- <pre id="bd" lang="${tb?LANG:'en'}">${esc(tb||p.body)}</pre>
+ <h3>${t('previewH')}</h3><pre id="bd" lang="${tb?LANG:'en'}"></pre>
  ${rel?`<h3>${t('rel')}</h3><div class="chips">${rel}</div>`:''}
- <details class="meta"><summary>${t('meta')}</summary><dl><dt>${t('scope')}</dt><dd>${esc(p.scope)} · ${t('packLbl')} ${esc(locEnum('pack',p.pack))}</dd><dt>${t('origin')}</dt><dd>${p.derived?`<b>${t('rewritten')}</b>`:`<span class="muted">${t('original')}</span>`}</dd><dt>${t('sources')}</dt><dd>${srcs(p)}</dd><dt>${t('id')}</dt><dd class="muted">${esc(p.id)}</dd></dl></details></article>`;
- $('#cp').onclick=()=>copy(p.body,t('tCopyP'));/* always the English original */
- if(tb)$('#to').onclick=()=>{showEn=!showEn;$('#bd').textContent=showEn?p.body:tb;$('#bd').lang=showEn?'en':LANG;$('#to').textContent=t(showEn?'trShowTr':'trShowEn')};$('#cc').onclick=()=>copy(p.code,t('tCopyC'));
+ <details class="meta"><summary>${t('meta')}</summary><dl><dt>${t('domLbl')}</dt><dd>${esc(locEnum('domain',p.domain))}</dd><dt>${t('sources')}</dt><dd>${srcs(p)}</dd><dt>${t('id')}</dt><dd class="muted">${esc(p.id||p.code)}</dd></dl></details></article>`;
+ const bd=$('#bd'),upd=()=>{bd.textContent=shown()};
+ for(const f of FL){const el=$('#f_'+f.key);el.value=vals[f.key]||'';if(fhint(p,f))el.setAttribute('aria-describedby','h_'+f.key);if(f.required)el.setAttribute('aria-required','true')}
+ upd();
+ const save=()=>{const a=vstore.get();if(Object.values(vals).some(v=>String(v).trim()))a[code]=vals;else delete a[code];vstore.set(a)};
+ if(has){const ff=$('#ff');ff.addEventListener('submit',e=>e.preventDefault());
+  ff.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;vals[k]=e.target.value;e.target.removeAttribute('aria-invalid');save();upd()});
+  $('#fx').onclick=()=>{for(const k of Object.keys(vals))delete vals[k];for(const f of FL){const el=$('#f_'+f.key);el.value='';el.removeAttribute('aria-invalid')}save();upd();const first=$('#f_'+FL[0].key);if(first)first.focus()};
+  $('#ct').onclick=()=>{const v={};for(const f of FL)v[f.key]=`[${f.standard?'Custom directives':f.label}]`;copy(TPL.build(p,v),t('tCopyT'))}}
+ /* the copied prompt is always built from the English original */
+ $('#cp').onclick=()=>{const m=has?TPL.missing(p,vals):[];
+  if(m.length){toast(t('tFillReq'));for(const k of m)$('#f_'+k).setAttribute('aria-invalid','true');$('#f_'+m[0]).focus();return}
+  copy(TPL.build(p,vals),t('tCopyP'))};
+ if(tb)$('#to').onclick=()=>{showEn=!showEn;upd();bd.lang=showEn?'en':LANG;$('#to').textContent=t(showEn?'trShowTr':'trShowEn')};
+ $('#cc').onclick=()=>copy(p.code,t('tCopyC'));
  $('#bk').onclick=()=>{document.body.classList.remove('view-detail');const s=$('#list .it.sel');if(s){s.scrollIntoView({block:'center'});s.focus()}};
  const sl=$('#list .it.sel');if(sl&&!mob())sl.scrollIntoView({block:'nearest'});
  D2.scrollTop=0;if(mob()){window.scrollTo(0,0);if(kb)$('#dt').focus()}
  $('#sr').textContent=t('opened',{c:p.code,s:lp(p,'summary')});kb=false}
 function home(){sel=null;updateSel();document.body.classList.remove('view-detail');
- const g={};pool().forEach(p=>{const m=p.code.match(/^([A-Z]+)/);(g[m[1]]=g[m[1]]||{c:p.category,n:0}).n++});
- const rows=Object.entries(g).map(([k,v])=>`<tr><td><button class="lk" data-cat="${esc(v.c)}">${k}</button></td><td>${esc(lc(v.c))}</td><td>${v.n}</td></tr>`).join('');
+ const g={};D.prompts.forEach(p=>{g[p.domain]=(g[p.domain]||0)+1});
+ const rows=doms.map(d=>`<tr><td><button class="lk" data-dom="${esc(d)}">${esc(d.toUpperCase())}</button></td><td>${esc(locEnum('domain',d))}</td><td>${g[d]}</td></tr>`).join('');
  $('#det').innerHTML=`<div class="home"><h2>${t('homeH')}</h2><p class="muted">${t('homeP')}</p>
  <h3>${t('namingH')}</h3><p>${t('namingP')}</p>
  <table><tr><th>${t('thPre')}</th><th>${t('thCat')}</th><th>${t('thCnt')}</th></tr>${rows}</table></div>`}
@@ -89,11 +116,10 @@ $('#list').addEventListener('keydown',e=>{const it=e.target.closest('.it');if(!i
  if(e.key==='ArrowDown')to(i+1);else if(e.key==='ArrowUp')to(i-1);else if(e.key==='Home')to(0);else if(e.key==='End')to(all.length-1);
  else if(e.key==='Enter'||e.key===' '){e.preventDefault();kb=true;go(it.dataset.c)}});
 $('#list').addEventListener('click',e=>{if(e.target.id==='nr'){e.preventDefault();$('#rs').click();return}const d=e.target.closest('[data-c]');if(d)go(d.dataset.c)});
-$('#det').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){$('#fc').value=b.dataset.cat;render()}});
+$('#det').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(b){$('#fp').value=b.dataset.dom;render()}});
 ['#fc','#fm','#fp'].forEach(s=>$(s).onchange=render);
 $('#rs').onclick=()=>{$('#q').value='';['#fc','#fm','#fp'].forEach(s=>$(s).value='');$('#ac').style.display='none';render();$('#q').focus()};
 $('#ft').onclick=()=>{const o=$('#flt').classList.toggle('open');$('#ft').setAttribute('aria-expanded',o)};
-const srcs=p=>p.sources&&p.sources.length?p.sources.map(s=>'<div><a class="rel" href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></div>').join(''):'<span class="muted">'+esc(p.note||t('noSrc'))+'</span>';
 $('#dm').onclick=()=>dl('prompts-archive.md',D.prompts.map(p=>p.body.trim()).join('\n\n---\n\n'),'text/markdown');
 $('#dj').onclick=()=>dl('prompts-archive.json',JSON.stringify(D.prompts.map(({_h,_b,_s,...p})=>p),null,1),'application/json');
 buildSel();

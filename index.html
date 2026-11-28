@@ -13,8 +13,8 @@
 <div class="sw"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="ac" aria-autocomplete="list" data-i18n-ph="ph" data-i18n-al="searchAl" placeholder="" autocomplete="off" aria-label=""><div id="ac" role="listbox" data-i18n-al="sugg"></div></div>
 <button id="ft" aria-expanded="false" aria-controls="flt"></button>
 <details class="exp" id="exp"><summary class="btn" data-i18n="export">Export</summary><div class="pop"><button id="dm">Markdown (.md)</button><button id="dj">JSON (.json)</button></div></details></div>
-<div class="row filters" id="flt" data-bar="prompts"><select id="fc" data-i18n-al="cat"></select><select id="fm" data-i18n-al="mode"></select>
-<select id="fp" data-i18n-al="pack"></select><button id="rs" hidden data-i18n="clear">Clear filters</button></div>
+<div class="row filters" id="flt" data-bar="prompts"><select id="fc" data-i18n-al="cat"></select><select id="fm" data-i18n-al="kind"></select>
+<select id="fp" data-i18n-al="domain"></select><button id="rs" hidden data-i18n="clear">Clear filters</button></div>
 <div class="row bar2" data-bar="agents" hidden>
 <label class="fld"><span data-i18n="agFormat">File</span><select id="fmt"></select></label>
 <label class="fld"><span data-i18n="agPreset">Preset</span><select id="pre"></select></label>
@@ -41,6 +41,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div><div id="sr" class="sr" role="status" aria-live="polite"></div>
 <script src="js/core.js"></script>
+<script src="js/template.js"></script>
 <script src="js/prompts.js"></script>
 <script src="js/agents.js"></script>
 <script src="js/main.js"></script>

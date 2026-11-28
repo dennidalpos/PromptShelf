@@ -1,6 +1,6 @@
 // Builds the standalone single file dist/index.html (css, js, data and translations inlined) for use from file:// .
-// Usage: node tools/build.mjs      No dependencies.
-import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+// Usage: node tools/build.mjs      No dependencies. Exit code 1 when translations or data are inconsistent.
+import fs from 'node:fs';import {createRequire} from 'node:module';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),web=root,dist=path.join(root,'dist');
 const read=p=>fs.readFileSync(path.join(web,p),'utf8');
 const safe=s=>s.replace(/<\/(script|style)/gi,'<\\/$1');
@@ -22,23 +22,22 @@ console.log(`dist/index.html  ${(h.length/1024).toFixed(0)} KB  (${jsonFiles.len
 
 /* consistency report: every WARN also makes the exit code 1, so CI fails on drift */
 let warns=0;const warn=(...a)=>{warns++;console.warn(...a)};
-const prompts=bundle['data/prompts.json'].prompts,directives=bundle['data/directives.json'].directives,dir=path.join(root,'prompts-ready');
-if(fs.existsSync(dir)){const have=new Set(fs.readdirSync(dir).filter(f=>f.endsWith('.md')).map(f=>f.slice(0,-3)));
- const miss=prompts.filter(p=>!have.has(p.code)).map(p=>p.code),extra=[...have].filter(c=>c!=='INDEX'&&!prompts.some(p=>p.code===c));
- if(miss.length)warn('WARN prompts without a prompts-ready file:',miss.join(' '));if(extra.length)warn('WARN prompts-ready files not in prompts.json:',extra.join(' '));
- /* prompts-ready/*.md is a hand-kept copy of the canonical body: it must not drift */
- const norm=s=>s.replace(/\r\n/g,'\n').trim();
- const drift=prompts.filter(p=>have.has(p.code)&&norm(fs.readFileSync(path.join(dir,p.code+'.md'),'utf8'))!==norm(p.body)).map(p=>p.code);
- if(drift.length)warn('WARN prompts-ready body differs from data/prompts.json:',drift.join(' '));
- const ix=path.join(dir,'INDEX.md');
- if(fs.existsSync(ix)){const rows=new Map(fs.readFileSync(ix,'utf8').split(/\r?\n/).map(l=>l.match(/^\|\s*([A-Z]{3}\d{2})\s*\|\s*(\w+)\s*\|\s*(.*?)\s*\|$/)).filter(Boolean).map(m=>[m[1],m]));
-  const bad=prompts.filter(p=>{const m=rows.get(p.code);return !m||m[2]!==p.mode||m[3]!==p.summary.trim()}).map(p=>p.code),stale=[...rows.keys()].filter(c=>!prompts.some(p=>p.code===c));
-  if(bad.length)warn('WARN prompts-ready/INDEX.md row missing or different (code, mode, summary):',bad.join(' '));if(stale.length)warn('WARN prompts-ready/INDEX.md rows not in prompts.json:',stale.join(' '))}}
+const TPL=createRequire(import.meta.url)('../js/template.js');
+const prompts=bundle['data/prompts.json'].prompts,directives=bundle['data/directives.json'].directives;
 const cats=new Set([...prompts.map(p=>p.category),...directives.map(d=>d.cat)]);
+const same=(a,b)=>[...a].sort().join()===[...b].sort().join();
 for(const f of jsonFiles.filter(f=>/^i18n\/[a-z]{2}\.json$/.test(f))){const l=f.slice(5,7),tr=bundle[f];if(l==='en')continue;
- const cnt=(kind,ids)=>{const n=ids.filter(i=>tr[kind]?.[i]).length;return `${kind} ${n}/${ids.length}`};
+ const cnt=(kind,ids)=>`${kind} ${ids.filter(i=>tr[kind]?.[i]).length}/${ids.length}`;
  const stale=(kind,ids)=>Object.keys(tr[kind]||{}).filter(i=>!ids.includes(i));
  console.log(`i18n ${l}: ${cnt('prompts',prompts.map(p=>p.code))}, ${cnt('directives',directives.map(d=>d.id))}, categories ${[...cats].filter(c=>tr.cat?.[c]).length}/${cats.size}`);
  const orphans=[...stale('prompts',prompts.map(p=>p.code)),...stale('directives',directives.map(d=>d.id))];if(orphans.length)warn(`WARN i18n ${l}: entries without data:`,orphans.join(' '));
- const en=Object.keys(bundle['i18n/en.json'].ui),miss=en.filter(k=>!(k in (tr.ui||{})));if(miss.length)warn(`WARN i18n ${l}: ui keys missing:`,miss.join(' '))}
+ const enUi=Object.keys(bundle['i18n/en.json'].ui),miss=enUi.filter(k=>!(k in (tr.ui||{}))),extra=Object.keys(tr.ui||{}).filter(k=>!enUi.includes(k));
+ if(miss.length)warn(`WARN i18n ${l}: ui keys missing:`,miss.join(' '));if(extra.length)warn(`WARN i18n ${l}: ui keys not in en.json:`,extra.join(' '));
+ const unused=Object.keys(tr.cat||{}).filter(c=>!cats.has(c));if(unused.length)warn(`WARN i18n ${l}: categories not used:`,unused.join(' | '));
+ /* a translated card must keep the same placeholders, the same fields and the same select options as the English one */
+ for(const p of prompts){const x=tr.prompts?.[p.code];if(!x)continue;
+  if(x.body){const a=TPL.placeholders(p.body),b=TPL.placeholders(x.body);if(!same(a.vars,b.vars)||!same(a.blocks,b.blocks)||b.malformed)warn(`WARN i18n ${l}: ${p.code} body placeholders differ from English`)}
+  for(const fd of p.fields||[]){const y=x.fields?.[fd.key];if(!y?.label)warn(`WARN i18n ${l}: ${p.code} field ${fd.key} has no translated label`);
+   if(fd.options&&y?.options?.length!==fd.options.length)warn(`WARN i18n ${l}: ${p.code} field ${fd.key} options differ in number`)}
+  for(const k of Object.keys(x.fields||{}))if(!(p.fields||[]).some(fd=>fd.key===k))warn(`WARN i18n ${l}: ${p.code} translates unknown field ${k}`)}}
 if(warns){console.error(`${warns} consistency warning(s)`);process.exitCode=1}

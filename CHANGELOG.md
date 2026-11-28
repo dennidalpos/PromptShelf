@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- Catalog v2: the prompt catalog restarts from zero with a universal scope. Cards use fields with `{{key}}` placeholders, a standard "Custom directives" field, and sources with the section read and a paraphrased claim. `prompts-ready/` and `SOURCES.md` are generated from the data. Pilot cards: COD01, MKT01, IMG01.
+
 ### Fixed
 
 - `tools/serve.mjs`: path traversal via encoded slashes and DNS rebinding (local Host names only, GET/HEAD only).

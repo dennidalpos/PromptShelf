@@ -19,9 +19,15 @@ jobs:
           node-version: 24
       - name: Check scripts
         run: for f in js/*.js tools/*.mjs; do node --check "$f"; done
+      - name: Unit tests
+        run: node tools/test.mjs
       - name: Data integrity
         run: node tools/check-data.mjs
-      - name: Build, translation coverage and prompts-ready drift
+      - name: Generated cards must be up to date
+        run: |
+          node tools/gen-cards.mjs
+          test -z "$(git status --porcelain -- prompts-ready SOURCES.md)" || { git status --short -- prompts-ready SOURCES.md; exit 1; }
+      - name: Build and translation coverage
         run: node tools/build.mjs
       - name: bundle.js must be up to date
         run: git diff --exit-code -- bundle.js
