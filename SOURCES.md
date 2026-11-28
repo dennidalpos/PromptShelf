@@ -20,6 +20,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
 | [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Google Search Central | 1 | 2026-11-28 | MKT01 |
+| [Google Search's guidance about using generative AI content on your website](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) | Google Search Central | 1 | 2026-11-28 | MKT05 |
+| [How to Write Meta Descriptions](https://developers.google.com/search/docs/appearance/snippet) | Google Search Central | 1 | 2026-11-28 | MKT03 |
+| [How To Write Reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-product-reviews) | Google Search Central | 1 | 2026-11-28 | MKT04 |
+| [Influencing Title Links in Google Search](https://developers.google.com/search/docs/appearance/title-link) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
 | [Common Format and MIME Type for CSV Files (RFC 4180)](https://www.rfc-editor.org/rfc/rfc4180) | IETF | 1 | 2026-11-28 | DAT04 |
 | [The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)](https://www.rfc-editor.org/rfc/rfc8259) | IETF | 1 | 2026-11-28 | DAT04 |
@@ -30,6 +34,9 @@ Every card is written from a page that was read in full on the date shown, and r
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
+| [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
+| [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG02 |
+| [Functional Images](https://www.w3.org/WAI/tutorials/images/functional/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG03 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
