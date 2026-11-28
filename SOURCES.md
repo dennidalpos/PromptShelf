@@ -48,7 +48,9 @@ Every card is written from a page that was read in full on the date shown, and r
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
+| [Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP03 |
 | [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG03 |
+| [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP04 |
 | [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
 | [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
 | [Protecting Personal Information: A Guide for Business](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG01 |
