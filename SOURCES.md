@@ -85,7 +85,10 @@ Every card is written from a page that was read in full on the date shown, and r
 | [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM11 |
 | [LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM10 |
 | [LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM08 |
+| [Routine Vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html) | PostgreSQL Documentation | 1 | 2026-11-29 | DAT11 |
+| [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) | PostgreSQL Documentation | 1 | 2026-11-29 | DAT10 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
+| [Window Functions (tutorial)](https://www.postgresql.org/docs/current/tutorial-window.html) | PostgreSQL Documentation | 1 | 2026-11-29 | DAT12 |
 | [PostgreSQL documentation: 11.2. Index Types](https://www.postgresql.org/docs/current/indexes-types.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT06 |
 | [PostgreSQL documentation: 11.3. Multicolumn Indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
 | [PostgreSQL documentation: 11.8. Partial Indexes](https://www.postgresql.org/docs/current/indexes-partial.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
