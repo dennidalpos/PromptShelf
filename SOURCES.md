@@ -7,6 +7,8 @@ Every card is written from a page that was read in full on the date shown, and r
 | Source | Publisher | Tier | Read | Cards |
 |---|---|---|---|---|
 | [AGENTS.md](https://agents.md/) | AGENTS.md, stewarded by the Agentic AI Foundation | 1 | 2026-11-28 | COD02 |
+| [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
+| [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
 | [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) | conventionalcommits.org | 1 | 2026-11-28 | COD03 |
 | [Explanation](https://diataxis.fr/explanation/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [How-to guides](https://diataxis.fr/how-to-guides/) | Diátaxis | 2 | 2026-11-28 | WRI02, WRI03 |
@@ -15,6 +17,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Tutorials](https://diataxis.fr/tutorials/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [Plain language guide: Principles](https://digital.gov/guides/plain-language/principles/) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
 | [Plain language guide: Writing](https://digital.gov/guides/plain-language/writing) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
+| [Article 50: Transparency obligations for providers and deployers of certain AI systems](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) | European Commission, AI Act Service Desk | 1 | 2026-11-28 | LLM04 |
 | [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | GitHub Docs | 1 | 2026-11-28 | COD09 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
 | [The Standard of Code Review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Google Engineering Practices | 2 | 2026-11-28 | COD01 |
@@ -24,19 +27,26 @@ Every card is written from a page that was read in full on the date shown, and r
 | [How to Write Meta Descriptions](https://developers.google.com/search/docs/appearance/snippet) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [How To Write Reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-product-reviews) | Google Search Central | 1 | 2026-11-28 | MKT04 |
 | [Influencing Title Links in Google Search](https://developers.google.com/search/docs/appearance/title-link) | Google Search Central | 1 | 2026-11-28 | MKT03 |
+| [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
+| [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
 | [Common Format and MIME Type for CSV Files (RFC 4180)](https://www.rfc-editor.org/rfc/rfc4180) | IETF | 1 | 2026-11-28 | DAT04 |
 | [The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)](https://www.rfc-editor.org/rfc/rfc8259) | IETF | 1 | 2026-11-28 | DAT04 |
 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | keepachangelog.com | 2 | 2026-11-28 | COD04 |
+| [The 2020 Scrum Guide](https://scrumguides.org/scrum-guide.html) | Ken Schwaber and Jeff Sutherland | 1 | 2026-11-28 | BIZ03, BIZ04 |
 | [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | Martin Fowler | 2 | 2026-11-28 | COD08 |
 | [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) | Martin Fowler and Pramod Sadalage | 2 | 2026-11-28 | DAT01 |
 | [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/) | Nielsen Norman Group | 2 | 2026-11-28 | WRI04 |
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
+| [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
-| [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02 |
+| [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
+| [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG02 |
 | [Functional Images](https://www.w3.org/WAI/tutorials/images/functional/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG03 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
+| [Add branded content restrictions & disclosure labels](https://support.google.com/youtube/answer/154235) | YouTube Help (Google) | 1 | 2026-11-28 | SOC01 |
+| [Disclosing use of GenAI content](https://support.google.com/youtube/answer/14328491) | YouTube Help (Google) | 1 | 2026-11-28 | SOC02 |
