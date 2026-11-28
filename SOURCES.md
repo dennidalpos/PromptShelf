@@ -48,6 +48,9 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
+| [Clinical Trial Registration](https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/clinical-trial-registration.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES08 |
+| [Defining the Role of Authors and Contributors](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES06 |
+| [Disclosure of Financial and Non-Financial Relationships and Activities, and Conflicts of Interest](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/author-responsibilities--conflicts-of-interest.html) | ICMJE Recommendations | 1 | 2026-11-28 | RES07 |
 | [Common Format and MIME Type for CSV Files (RFC 4180)](https://www.rfc-editor.org/rfc/rfc4180) | IETF | 1 | 2026-11-28 | DAT04 |
 | [The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)](https://www.rfc-editor.org/rfc/rfc8259) | IETF | 1 | 2026-11-28 | DAT04 |
 | [Preparing for Submission (Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals)](https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html) | International Committee of Medical Journal Editors | 1 | 2026-11-28 | RES04, RES05 |
@@ -73,12 +76,14 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP03 |
 | [Businessperson's Guide to Federal Warranty Law](https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP05, SUP06, SUP07 |
 | [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG03 |
+| [Children's Online Privacy Protection Rule: A Six-Step Compliance Plan for Your Business](https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-six-step-compliance-plan-your-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG06, LEG07, LEG08 |
 | [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP04 |
 | [Data Breach Response: A Guide for Business](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG02 |
 | [Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT02, SOC01 |
 | [FTC's Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC05 |
 | [Native Advertising: A Guide for Businesses](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SOC04 |
 | [Protecting Personal Information: A Guide for Business](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG01 |
+| [Start with Security: A Guide for Business](https://www.ftc.gov/business-guidance/resources/start-security-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG09 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
 | [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
