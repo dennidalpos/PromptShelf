@@ -1,10 +1,13 @@
 /* Core: DOM helpers, one data layer, centralized i18n, hash router for the views. */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---- data: fetched from a web server; bundle.js (or the single-file build) embeds the same JSON for file:// ---- */
-const loadJSON=async p=>{const b=window.__BUNDLE__,has=b&&p in b;
- if(has&&(window.__BUNDLE_FIRST__||location.protocol==='file:'))return b[p];
- try{const r=await fetch(p);if(!r.ok)throw 0;return await r.json()}catch(e){if(has)return b[p];throw new Error('cannot load '+p)}};
+/* ---- data: fetched from a web server; bundle.js (or the single-file build) embeds the same JSON for file://.
+   bundle.js is loaded on demand (file:// or fetch failure) so a web server never downloads the data twice. ---- */
+const bundleReady=()=>window.__BUNDLE__?Promise.resolve():new Promise(r=>{const s=document.createElement('script');s.src='bundle.js';s.onload=s.onerror=()=>r();document.head.append(s)});
+const loadJSON=async p=>{const file=location.protocol==='file:';if(file)await bundleReady();
+ const has=()=>window.__BUNDLE__&&p in window.__BUNDLE__;
+ if(has()&&(window.__BUNDLE_FIRST__||file))return window.__BUNDLE__[p];
+ try{const r=await fetch(p);if(!r.ok)throw 0;return await r.json()}catch(e){await bundleReady();if(has())return window.__BUNDLE__[p];throw new Error('cannot load '+p)}};
 const loadOpt=async p=>{try{return await loadJSON(p)}catch(e){return{}}};
 
 /* ---- i18n: one file per language, i18n/<lang>.json = {ui, cat, prompts, directives}.

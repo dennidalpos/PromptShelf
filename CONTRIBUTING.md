@@ -12,7 +12,8 @@ node tools/build.mjs   # regenerate bundle.js, check translation coverage
 ## Before opening a pull request
 
 ```sh
-node tools/build.mjs          # must finish without WARN lines you introduced
+node tools/check-data.mjs     # structural checks on data/*.json
+node tools/build.mjs          # exit code 1 on WARN lines (translation gaps, prompts-ready drift)
 node tools/check-sources.mjs  # every source URL must answer with HTTP 2xx
 ```
 

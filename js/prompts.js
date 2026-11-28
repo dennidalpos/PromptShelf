@@ -19,7 +19,9 @@ function score(p,q){q=q.toLowerCase().trim();if(!q)return 1;let s=0;const c=p.co
  if(c===q)return 1000;if(c.startsWith(q))s+=500;
  for(const t of q.split(/\s+/)){let m=0;if(c.includes(t))m=60;else if(p.summary.toLowerCase().includes(t)||p._s.includes(t))m=40;else if(p._h.includes(t))m=20;else if(p._b.includes(t))m=5;if(!m)return 0;s+=m}
  return s}
-function hl(t,q){const ts=q.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ts.length)return esc(t);return esc(t).replace(new RegExp('('+ts.map(esc).join('|')+')','ig'),'<mark>$1</mark>')}
+/* highlight on the raw text, escape each piece afterwards (so a query like "amp" never cuts an &amp; entity) */
+function hl(t,q){t=String(t);const ts=q.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ts.length)return esc(t);
+ return t.split(new RegExp('('+ts.join('|')+')','ig')).map((s,i)=>i%2?'<mark>'+esc(s)+'</mark>':esc(s)).join('')}
 const F=()=>({c:$('#fc').value,m:$('#fm').value,p:$('#fp').value});
 function filtered(q){const f=F();return D.prompts.map(p=>[p,score(p,q)]).filter(([p,s])=>s&&(!f.c||p.category===f.c)&&(!f.m||p.mode===f.m)&&(f.p?p.pack===f.p:p.pack!=='internal'))}
 const pool=()=>{const f=F();return D.prompts.filter(p=>f.p?p.pack===f.p:p.pack!=='internal')};

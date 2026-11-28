@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="title">PromptShelf</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="css/app.css">
 </head><body data-title="title">
 <header>
@@ -39,7 +40,6 @@
 </aside></main>
 
 <div id="toast" role="status" aria-live="polite"></div><div id="sr" class="sr" role="status" aria-live="polite"></div>
-<script src="bundle.js"></script>
 <script src="js/core.js"></script>
 <script src="js/prompts.js"></script>
 <script src="js/agents.js"></script>

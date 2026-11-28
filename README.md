@@ -27,6 +27,7 @@ Other commands:
 
 ```powershell
 node tools/build.mjs          # regenerate bundle.js and dist/index.html, report translation coverage
+node tools/check-data.mjs     # structural checks on data/*.json
 node tools/check-sources.mjs  # check that every source URL answers with HTTP 2xx
 ```
 
@@ -48,7 +49,7 @@ js/main.js            startup
 data/                 canonical data, always English: prompts.json, directives.json
 i18n/<lang>.json      all translations of one language: {ui, cat, prompts, directives}
 bundle.js             generated: the same JSON as a script, so file:// works
-tools/                serve.mjs, build.mjs, check-sources.mjs
+tools/                serve.mjs, build.mjs, check-data.mjs, check-sources.mjs
 prompts-ready/        prompt cards in Markdown (editorial source), SOURCES.md
 dist/                 generated single-file build of the whole app
 ```
