@@ -43,6 +43,8 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) | Google Search Central | 1 | 2026-11-28 | MKT09 |
 | [SEO link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | Google Search Central | 1 | 2026-11-28 | MKT07 |
 | [URL structure best practices for Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure) | Google Search Central | 1 | 2026-11-28 | MKT08 |
+| [Eliminating Toil (Site Reliability Engineering book, chapter 5)](https://sre.google/sre-book/eliminating-toil/) | Google SRE | 1 | 2026-11-28 | BIZ07 |
+| [Service Level Objectives (Site Reliability Engineering book, chapter 4)](https://sre.google/sre-book/service-level-objectives/) | Google SRE | 1 | 2026-11-28 | BIZ06 |
 | [Chapter 14: Managing Incidents](https://sre.google/sre-book/managing-incidents/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ02 |
 | [Chapter 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) | Google, Site Reliability Engineering book | 1 | 2026-11-28 | BIZ01 |
 | [GX Core overview](https://docs.greatexpectations.io/docs/core/introduction/gx_overview/) | Great Expectations documentation | 1 | 2026-11-28 | DAT03 |
@@ -50,7 +52,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [The JavaScript Object Notation (JSON) Data Interchange Format (RFC 8259)](https://www.rfc-editor.org/rfc/rfc8259) | IETF | 1 | 2026-11-28 | DAT04 |
 | [Preparing for Submission (Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals)](https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html) | International Committee of Medical Journal Editors | 1 | 2026-11-28 | RES04, RES05 |
 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | keepachangelog.com | 2 | 2026-11-28 | COD04 |
-| [The 2020 Scrum Guide](https://scrumguides.org/scrum-guide.html) | Ken Schwaber and Jeff Sutherland | 1 | 2026-11-28 | BIZ03, BIZ04 |
+| [The 2020 Scrum Guide](https://scrumguides.org/scrum-guide.html) | Ken Schwaber and Jeff Sutherland | 1 | 2026-11-28 | BIZ03, BIZ04, BIZ08, BIZ09 |
 | [LinkedIn Professional Community Policies](https://www.linkedin.com/legal/professional-community-policies) | LinkedIn | 1 | 2026-11-28 | SOC07 |
 | [Eradicating Non-Determinism in Tests](https://martinfowler.com/articles/nonDeterminism.html) | Martin Fowler | 2 | 2026-11-28 | COD08 |
 | [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) | Martin Fowler and Pramod Sadalage | 2 | 2026-11-28 | DAT01 |
