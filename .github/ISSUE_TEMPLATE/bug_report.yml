@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected and actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you open it?
+      options: [Web server (tools/serve.mjs), index.html from file://, dist/index.html, Not sure]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or screenshots

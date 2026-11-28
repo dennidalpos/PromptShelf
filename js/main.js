@@ -1,0 +1,1 @@
+boot().catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">'+esc(e.message)+' — run node tools/serve.mjs, or run node tools/build.mjs once so index.html also works from file://.</p>');console.error(e)});

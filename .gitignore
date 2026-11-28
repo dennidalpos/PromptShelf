@@ -1,0 +1,5 @@
+dist/
+
+# Local agent files
+.claude/
+CLAUDE.local.md

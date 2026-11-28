@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title">PromptShelf</title>
+<link rel="stylesheet" href="css/app.css">
+</head><body data-title="title">
+<header>
+<div class="row top"><h1 data-i18n="title">PromptShelf</h1>
+<nav class="nav" aria-label="Pages"><a href="#/prompts" data-nav="prompts" data-i18n="navPrompts">Prompts</a><a href="#/agents" data-nav="agents" data-i18n="navAgents">Agent builder</a></nav>
+<span class="grow"></span>
+<select id="lg" data-i18n-al="lang"><option value="en">EN</option><option value="it">IT</option></select></div>
+<div class="row top bar2" data-bar="prompts"><span id="cnt" class="muted cnt"></span>
+<div class="sw"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="ac" aria-autocomplete="list" data-i18n-ph="ph" data-i18n-al="searchAl" placeholder="" autocomplete="off" aria-label=""><div id="ac" role="listbox" data-i18n-al="sugg"></div></div>
+<button id="ft" aria-expanded="false" aria-controls="flt"></button>
+<details class="exp" id="exp"><summary class="btn" data-i18n="export">Export</summary><div class="pop"><button id="dm">Markdown (.md)</button><button id="dj">JSON (.json)</button></div></details></div>
+<div class="row filters" id="flt" data-bar="prompts"><select id="fc" data-i18n-al="cat"></select><select id="fm" data-i18n-al="mode"></select>
+<select id="fp" data-i18n-al="pack"></select><button id="rs" hidden data-i18n="clear">Clear filters</button></div>
+<div class="row bar2" data-bar="agents" hidden>
+<label class="fld"><span data-i18n="agFormat">File</span><select id="fmt"></select></label>
+<label class="fld"><span data-i18n="agPreset">Preset</span><select id="pre"></select></label>
+<button id="clr" data-i18n="agClear">Clear selection</button></div>
+</header>
+
+<main data-view="prompts"><section id="list" role="listbox" data-i18n-al="prompts"></section><section id="det" data-i18n-al="detail"></section></main>
+
+<main class="ag" data-view="agents" hidden>
+<nav id="cats" data-i18n-al="agCatAl"></nav>
+<section id="dirs" data-i18n-al="agListAl"></section>
+<aside id="pv" data-i18n-al="agPrevAl">
+ <div class="bar"><span class="cd big" id="file"></span><span class="muted" id="stat"></span><span class="grow"></span>
+  <label class="chk"><input type="checkbox" id="refs"> <span data-i18n="agRefs">Include references</span></label>
+  <button id="acp" class="p" data-i18n="agCopy">Copy</button><button id="adl" data-i18n="agDownload">Download</button></div>
+ <div class="doc">
+  <p class="muted" id="enNote" data-i18n="agEnNote"></p>
+  <pre id="out" lang="en"></pre>
+  <p id="warn" class="warn" hidden></p>
+  <h3 data-i18n="agAbout">About this format</h3>
+  <p id="note"></p><p><a class="rel" id="fref" target="_blank" rel="noopener"></a></p>
+ </div>
+</aside></main>
+
+<div id="toast" role="status" aria-live="polite"></div><div id="sr" class="sr" role="status" aria-live="polite"></div>
+<script src="bundle.js"></script>
+<script src="js/core.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/main.js"></script>
+</body></html>
