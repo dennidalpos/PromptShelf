@@ -23,7 +23,7 @@ Re-run `build.mjs` after editing `data/` or `i18n/`.
 ```mermaid
 flowchart LR
   D["data/*.json<br/>canonical, English"] --> B[tools/build.mjs]
-  I["i18n/&lt;lang&gt;.json<br/>translations"] --> B
+  I["i18n/#60;lang#62;.json<br/>translations"] --> B
   B --> BJ["bundle.js<br/>works from file://"]
   B --> DI["dist/index.html<br/>single file"]
   D --> G[tools/gen-cards.mjs]
