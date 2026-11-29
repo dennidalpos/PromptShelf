@@ -57,10 +57,13 @@ function open(code){const p=byCode[code];if(!p){home();return}
  sel=code;updateSel();document.body.classList.add('view-detail');
  const rel=(p.related||[]).filter(c=>byCode[c]).map(c=>`<a class="rel" href="${HP}${c}">${c}</a>`).join('');
  const auto=modeGet()==='auto';/* self-contained: no form, the copied prompt asks the user for the data */
- const D2=$('#det'),tb=!auto&&LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=auto?[]:TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
+ const D2=$('#det'),tb=LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=auto?[]:TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
  const all0=vstore.get(),vals=all0[code]&&typeof all0[code]==='object'?all0[code]:{};
  /* what the page shows: translated template when available, required fields not yet filled appear as ‹Label› */
- const shown=()=>{if(auto)return TPL.standalone(p);const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
+ /* localized copy of the card for the preview (labels, hints, options, body, wording); the copied text stays English */
+ const saLoc=()=>({...p,body:loc('prompts',p.code,'body',p.body),fields:(p.fields||[]).map(f=>({...f,label:flabel(p,f),hint:fhint(p,f),options:f.options&&f.options.map((_,i)=>fopt(p,f,i))}))});
+ const saS=()=>Object.fromEntries(['intro','req','opt','choose','custom','customHint','go','customTail','omit'].map(k=>[k,t('sa_'+k)]));
+ const shown=()=>{if(auto)return showEn||!tb?TPL.standalone(p):TPL.standalone(saLoc(),saS());const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
  D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${p.code}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
  <article class="doc in"><h2 id="dt" tabindex="-1">${esc(lp(p,'summary'))}</h2><div class="tags">${tagsOf(p)}<span class="tag">${esc(lc(p.category))}</span></div>
  ${has?`<section class="build" aria-labelledby="bh"><h3 id="bh">${t('buildH')}</h3><p class="muted">${t('buildP')}</p><form id="ff" autocomplete="off">${FL.map(f=>fieldHtml(p,f)).join('')}</form><button id="fx" class="ghost">${t('fldClear')}</button></section>`:''}
