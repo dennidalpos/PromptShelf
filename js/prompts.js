@@ -38,7 +38,7 @@ function render(){const q=$('#q').value;const r=filtered(q);if(q.trim())r.sort((
  const tot=pool().length;$('#cnt').textContent=r.length===tot?t('cntAll',{n:tot}):t('cntSome',{n:r.length,t:tot});
  const grouped=!q.trim();let h='',last=null,open=false,n=0;
  for(const [p] of r){if(grouped&&p.category!==last){if(open)h+='</div>';last=p.category;n++;h+=`<div role="group" aria-labelledby="g${n}"><div class="cat" id="g${n}">${esc(lc(p.category))}</div>`;open=true}
-  h+=`<div class="it${sel===p.code?' sel':''}" data-c="${p.code}" role="option" aria-selected="${sel===p.code}" tabindex="-1"><span class="cd">${hl(p.code,q)}</span><span class="sm">${hl(lp(p,'summary'),q)}${grouped?'':`<span class="ct">${esc(lc(p.category))}</span>`}</span><span class="tags">${tagsOf(p)}</span></div>`}
+  h+=`<div class="it${sel===p.code?' sel':''}" data-c="${esc(p.code)}" role="option" aria-selected="${sel===p.code}" tabindex="-1"><span class="cd">${hl(p.code,q)}</span><span class="sm">${hl(lp(p,'summary'),q)}${grouped?'':`<span class="ct">${esc(lc(p.category))}</span>`}</span><span class="tags">${tagsOf(p)}</span></div>`}
  if(open)h+='</div>';
  const L=$('#list');L.setAttribute('role',h?'listbox':'region');
  L.innerHTML=h||`<p class="muted" style="padding:12px">${t('none')} <a href="#" id="nr" class="rel">${t('noneLink')}</a></p>`;
@@ -55,7 +55,7 @@ function fieldHtml(p,f){const id='f_'+f.key,h=fhint(p,f);
  return `<div class="fl"><label for="${id}">${esc(flabel(p,f))}${f.required?` <span class="rq">· ${t('fldReq')}</span>`:''}</label>${ctl}${h?`<small id="h_${f.key}" class="muted">${esc(h)}</small>`:''}</div>`}
 function open(code){const p=byCode[code];if(!p){home();return}
  sel=code;updateSel();document.body.classList.add('view-detail');
- const rel=(p.related||[]).filter(c=>byCode[c]).map(c=>`<a class="rel" href="${HP}${c}">${c}</a>`).join('');
+ const rel=(p.related||[]).filter(c=>byCode[c]).map(c=>`<a class="rel" href="${HP}${esc(c)}">${esc(c)}</a>`).join('');
  const auto=modeGet()==='auto';/* self-contained: no form, the copied prompt asks the user for the data */
  const D2=$('#det'),tb=LANG!=='en'?loc('prompts',p.code,'body',''):'',FL=auto?[]:TPL.fieldsOf(p),has=FL.length>0;let showEn=false;
  const all0=vstore.get(),vals=all0[code]&&typeof all0[code]==='object'?all0[code]:{};
@@ -64,7 +64,7 @@ function open(code){const p=byCode[code];if(!p){home();return}
  const saLoc=()=>({...p,body:loc('prompts',p.code,'body',p.body),fields:(p.fields||[]).map(f=>({...f,label:flabel(p,f),hint:fhint(p,f),options:f.options&&f.options.map((_,i)=>fopt(p,f,i))}))});
  const saS=()=>Object.fromEntries(['intro','req','opt','choose','custom','customHint','go','customTail','omit'].map(k=>[k,t('sa_'+k)]));
  const shown=()=>{if(auto)return showEn||!tb?TPL.standalone(p):TPL.standalone(saLoc(),saS());const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
- D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${p.code}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
+ D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${esc(p.code)}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
  <article class="doc in"><h2 id="dt" tabindex="-1">${esc(lp(p,'summary'))}</h2><div class="tags">${tagsOf(p)}<span class="tag">${esc(lc(p.category))}</span></div>
  ${has?`<section class="build" aria-labelledby="bh"><h3 id="bh">${t('buildH')}</h3><p class="muted">${t('buildP')}</p><form id="ff" autocomplete="off">${FL.map(f=>fieldHtml(p,f)).join('')}</form><button id="fx" class="ghost">${t('fldClear')}</button></section>`:''}
  ${auto?`<p class="muted">${t('autoNote')}</p>`:''}
@@ -104,7 +104,7 @@ let ai=-1,al=[];
 const acOpen=()=>$('#ac').style.display==='block';
 function ac(){const q=$('#q').value;if(!q.trim()){$('#ac').style.display='none';return}
  al=filtered(q).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);ai=al.length?0:-1;
- $('#ac').innerHTML=al.map((p,i)=>`<div id="ao${i}" role="option" class="${i?'':'on'}" data-c="${p.code}"><b>${hl(p.code,q)}</b><span>${hl(lp(p,'summary'),q)}</span></div>`).join('');$('#ac').style.display=al.length?'block':'none'}
+ $('#ac').innerHTML=al.map((p,i)=>`<div id="ao${i}" role="option" class="${i?'':'on'}" data-c="${esc(p.code)}"><b>${hl(p.code,q)}</b><span>${hl(lp(p,'summary'),q)}</span></div>`).join('');$('#ac').style.display=al.length?'block':'none'}
 function mv(d){const k=[...$('#ac').children];if(!k.length)return;k[ai]?.classList.remove('on');ai=(ai+d+k.length)%k.length;k[ai].classList.add('on');k[ai].scrollIntoView({block:'nearest'})}
 $('#q').addEventListener('input',()=>{render();ac()});
 $('#q').addEventListener('keydown',e=>{

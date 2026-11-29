@@ -79,5 +79,12 @@ for(const d of D.directives){
  const fm=new Set(D.formats.map(f=>f.id));for(const f of d.fmt||[])if(!fm.has(f))err(`${d.id}: unknown format ${f}`)}
 for(const f of D.formats)if(!D.sources[f.ref])err(`format ${f.id}: unknown ref ${f.ref}`);
 
+/* i18n: ui strings are injected as HTML only for these keys, and only with these tags; everything else must be plain text */
+const HTML_KEYS=['homeP','namingP'];
+for(const f of fs.readdirSync(new URL('../i18n/',import.meta.url)).filter(f=>/^[a-z]{2}\.json$/.test(f)))
+ for(const [k,v] of Object.entries(rd('i18n/'+f).ui||{})){const tags=String(v).match(/<[^>]*>|[<>]/g)||[];
+  if(HTML_KEYS.includes(k)){if(tags.some(x=>!/^<\/?(kbd|b)>$/.test(x)))err(`i18n/${f} ui.${k}: only <b> and <kbd> are allowed`)}
+  else if(tags.length)err(`i18n/${f} ui.${k}: markup is only allowed in ${HTML_KEYS.join(', ')}`)}
+
 if(errs.length){console.error(errs.join('\n'));console.error(`${errs.length} data problem(s)`);process.exit(1)}
 console.log(`data OK: ${P.length} prompts in ${new Set(P.map(p=>p.domain)).size} domains, ${Object.keys(PD.sources).length} prompt sources; ${D.directives.length} directives, ${Object.keys(D.sources).length} directive sources`);

@@ -24,7 +24,6 @@ const locCat=c=>I18N[LANG]?.cat?.[c]??c;
 const locEnum=(g,v)=>I18N[LANG]?.ui?.[g+'_'+v]??I18N.en?.ui?.[g+'_'+v]??v;
 function applyStatic(){document.documentElement.lang=LANG;document.title=t(document.body.dataset.title||'title');
  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
- document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  document.querySelectorAll('[data-i18n-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAl)));
  const lg=$('#lg');if(lg)lg.value=LANG}

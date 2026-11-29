@@ -31,8 +31,8 @@ const inCat=c=>D.directives.filter(d=>d.cat===c);
 const selIn=list=>list.filter(d=>SEL.has(d.id)&&ok(d)).length;
 
 function buildHeader(){
- $('#fmt').innerHTML=D.formats.map(f=>`<option value="${f.id}">${esc(f.file)}</option>`).join('');$('#fmt').value=FMT;
- $('#pre').innerHTML=`<option value="">${esc(t('agPresetPick'))}</option>`+['minimal',...D.presets].map(p=>`<option value="${p}">${esc(t('preset_'+p))}</option>`).join('');$('#pre').value='';
+ $('#fmt').innerHTML=D.formats.map(f=>`<option value="${esc(f.id)}">${esc(f.file)}</option>`).join('');$('#fmt').value=FMT;
+ $('#pre').innerHTML=`<option value="">${esc(t('agPresetPick'))}</option>`+['minimal',...D.presets].map(p=>`<option value="${esc(p)}">${esc(t('preset_'+p))}</option>`).join('');$('#pre').value='';
  $('#refs').checked=REFS}
 
 function renderCats(){
@@ -48,9 +48,9 @@ function renderDirs(){
  for(const c of cats){const items=inCat(c);if(!CAT)h+=`<h3 class="cat" style="margin:18px 0 4px">${esc(lc(c))}</h3>`;
   for(const d of items){const on=ok(d);
    const srcs=d.src.map(({id})=>`<a class="rel" href="${esc(S[id][1])}" target="_blank" rel="noopener">${esc(S[id][0])}</a>`).join('');
-   h+=`<div class="dr${on?'':' off'}"><input type="checkbox" id="c_${d.id}" data-id="${d.id}" ${SEL.has(d.id)&&on?'checked':''} ${on?'':'disabled'}>
-   <label for="c_${d.id}">${esc(ld(d))}</label>
-   <div class="meta2"><span class="tag ${d.sev}">${esc(t('sev_'+d.sev))}</span>${d.fmt?`<span class="tag">${esc(t('agFmtOnly',{f:d.fmt.join(', ')}))}</span>`:''}${srcs}</div></div>`}}
+   h+=`<div class="dr${on?'':' off'}"><input type="checkbox" id="c_${esc(d.id)}" data-id="${esc(d.id)}" ${SEL.has(d.id)&&on?'checked':''} ${on?'':'disabled'}>
+   <label for="c_${esc(d.id)}">${esc(ld(d))}</label>
+   <div class="meta2"><span class="tag ${esc(d.sev)}">${esc(t('sev_'+d.sev))}</span>${d.fmt?`<span class="tag">${esc(t('agFmtOnly',{f:d.fmt.join(', ')}))}</span>`:''}${srcs}</div></div>`}}
  $('#dirs').innerHTML=h}
 
 /* the generated file: always the English canonical text */
