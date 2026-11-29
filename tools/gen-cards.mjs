@@ -3,7 +3,7 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),dir=path.join(root,'prompts-ready');
 const PD=JSON.parse(fs.readFileSync(path.join(root,'data/prompts.json'),'utf8')),en=JSON.parse(fs.readFileSync(path.join(root,'i18n/en.json'),'utf8')).ui;
-const P=PD.prompts,dname=d=>en['domain_'+d]||d,cell=s=>String(s).replace(/\|/g,'\\|').replace(/\n/g,' ');
+const P=PD.prompts,dname=d=>en['domain_'+d]||d,cell=s=>String(s).replace(/\\/g,'\\\\').replace(/\|/g,'\\|').replace(/\n/g,' ');
 fs.mkdirSync(dir,{recursive:true});
 const keep=new Set(['INDEX.md',...P.map(p=>p.code+'.md')]);
 for(const f of fs.readdirSync(dir))if(f.endsWith('.md')&&!keep.has(f))fs.rmSync(path.join(dir,f));
