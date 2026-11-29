@@ -39,7 +39,7 @@ const mkCtx=files=>{const els=new Map(),get=s=>{if(!els.has(s))els.set(s,stub(['
  const ctx={document:{querySelector:get,querySelectorAll:()=>[],documentElement:stub(),body:stub(),head:stub(),createElement:stub,addEventListener(){}},
   window:{addEventListener(){},dispatchEvent(){}},navigator:{language:'en'},location:{hash:'',protocol:'file:'},localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){}},
   matchMedia:()=>({matches:false}),MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},history:{replaceState(){}},URLSearchParams,Event:class{},console};
- vm.createContext(ctx);for(const f of files)vm.runInContext(rd(f),ctx);ctx.out=()=>get('#out').textContent;return ctx};
+ vm.createContext(ctx);for(const f of files)vm.runInContext(rd(f),ctx);ctx.el=get;ctx.out=()=>get('#out').textContent;return ctx};
 const PD=JSON.parse(rd('data/prompts.json')),DD=JSON.parse(rd('data/directives.json'));
 
 const core=mkCtx(['js/core.js']);
@@ -56,16 +56,115 @@ t('i18n: falls back to English, then to the key',()=>{
 t('prompts view: boots on the real catalog and opens every card, in both modes',()=>{
  for(const mode of ['fill','auto']){const c=mkCtx(['js/core.js','js/template.js']);c.localStorage.getItem=k=>k==='pa-mode'?mode:null;vm.runInContext(rd('js/prompts.js'),c);
   const v=vm.runInContext('App.factories.prompts[0]',c)(clone(PD));for(const p of PD.prompts)v.route(p.code);v.route('NOPE00');v.relang()}});
+function searchView(prompts, translations={}) {
+  const ctx=mkCtx(['js/core.js','js/template.js','js/prompts.js']);
+  const query=ctx.el('#q');
+  const handlers=new Map();
+  query.addEventListener=(type, handler)=>handlers.set(type, handler);
+  ctx.translations={prompts:translations};
+  vm.runInContext('I18N.it=translations; LANG="it"', ctx);
+  vm.runInContext('App.factories.prompts[0]', ctx)({domains:['test'], prompts});
+  return value=>{
+    query.value=value;
+    handlers.get('input')();
+    return ctx.el('#list').innerHTML;
+  };
+}
+
+t('prompt search ranks codes, summaries, categories and body while requiring every term',()=>{
+  const prompt=(code, summary, category, body)=>({code, summary, category, body, domain:'test', kind:'create'});
+  const search=searchView([
+    prompt('BBB02','Another title','Other','Needle thread'),
+    prompt('AAA04','Other title','Other','Needle thread'),
+    prompt('AAA03','Other title','Needle','Thread'),
+    prompt('AAA02','Needle guide','Other','Thread'),
+    prompt('AAA01','AAA02 example','Other','Unrelated'),
+    prompt('BBB01','AAA needle tips','Other','Thread')
+  ],{AAA04:{summary:'Ago needle'}});
+  const codes=value=>Array.from(search(value).matchAll(/data-c="([^"]+)"/g), match=>match[1]);
+  assert.deepEqual(codes('  AaA02  '), ['AAA02','AAA01']);
+  assert.deepEqual(codes('aaa'), ['AAA04','AAA03','AAA02','AAA01','BBB01']);
+  assert.deepEqual(codes('needle thread'), ['AAA04','AAA02','BBB01','AAA03','BBB02']);
+  assert.deepEqual(codes('needle absent'), []);
+});
+
+t('prompt search highlights literal terms without breaking escaped text',()=>{
+  const search=searchView([{
+    code:'COD01', summary:'Compile C++ & "Amp" <tag> [x].',
+    category:'other', body:'Build source', domain:'test', kind:'create'
+  }]);
+  assert.ok(search('c++ [x] .').includes('Compile <mark>C++</mark> &amp; &quot;Amp&quot; &lt;tag&gt; <mark>[x]</mark><mark>.</mark>'));
+  assert.ok(search('amp').includes('Compile C++ &amp; &quot;<mark>Amp</mark>&quot; &lt;tag&gt; [x].'));
+});
+
+function agentsView(data) {
+  const ctx=mkCtx(['js/core.js','js/agents.js']);
+  ctx.english=JSON.parse(rd('i18n/en.json'));
+  vm.runInContext('I18N.en=english', ctx);
+  const view=vm.runInContext('App.factories.agents[0]', ctx)(clone(data));
+  return {ctx, route(format, ids, refs=false) {
+    view.route('', new URLSearchParams({f:format, d:ids.join(','), r:refs?'1':'0'}));
+    return ctx.out();
+  }};
+}
+
 t('agents view: boots on the real directives and honours the shared-link state',()=>{
- const c=mkCtx(['js/core.js','js/agents.js']),ids=DD.directives.map(d=>d.id),route=q=>v.route('',new URLSearchParams(q));
- const v=vm.runInContext('App.factories.agents[0]',c)(clone(DD));
- route('f=cursor&d='+ids.join(','));const o=c.out();
- assert.ok(o.startsWith('---\ndescription: Project directives\nalwaysApply: true\n---\n\n# Project directives\n'),'cursor frontmatter');
- assert.ok(!o.includes('](https:'),'no references unless requested');
- route('f=cursor&r=1&d='+ids.join(','));assert.ok(c.out().includes('](https:'),'references on request');
- route('f=agents&d=nope');assert.ok(!c.out().includes('- '),'unknown ids are ignored');
- route('f=agents&d='+ids.join(','));const must=l=>DD.directives.some(d=>l==='- '+d.text&&d.sev==='must');
- for(const s of c.out().split('\n## ').slice(1)){const r=s.split('\n').filter(l=>l.startsWith('- ')),m=r.findIndex(l=>!must(l));
-  assert.ok(r.length&&(m<0||r.slice(m).every(l=>!must(l))),'must directives come first')}});
+  const {route}=agentsView(DD);
+  const ids=DD.directives.map(d=>d.id);
+  assert.ok(!route('cursor', ids).includes('](https:'), 'no references unless requested');
+  assert.ok(route('cursor', ids, true).includes('](https:'), 'references on request');
+  assert.ok(!route('agents', ['nope']).includes('- '), 'unknown ids are ignored');
+});
+
+const directive=(id,cat,sev,text)=>({id,cat,sev,text,src:[]});
+const exportFixture={...DD, categories:['Basics','Checks'], directives:[
+  directive('suggest-format','Basics','should','Use the usual formatting.'),
+  directive('require-format','Basics','must','Preserve line endings.'),
+  directive('suggest-check','Checks','should','Review generated files.'),
+  directive('require-check','Checks','must','Run the local checks.')
+]};
+const agentFormats=[
+  ['claude','CLAUDE.md','# Project instructions'],
+  ['agents','AGENTS.md','# AGENTS.md'],
+  ['gemini','GEMINI.md','# Project instructions'],
+  ['copilot','.github/copilot-instructions.md','# Copilot instructions'],
+  ['cursor','.cursor/rules/directives.mdc','---\ndescription: Project directives\nalwaysApply: true\n---\n\n# Project directives'],
+  ['windsurf','.windsurf/rules/directives.md','---\ntrigger: always_on\n---\n\n# Project directives'],
+  ['aider','CONVENTIONS.md','# Coding conventions']
+];
+t('agent format cases cover every configured format',()=>{
+  assert.deepEqual(agentFormats.map(([id])=>id).sort(), DD.formats.map(f=>f.id).sort());
+});
+for (const [format, path, header] of agentFormats) {
+  t(`Agent Builder ${format}: destination, header, and must-before-should order`,()=>{
+    const {ctx, route}=agentsView(exportFixture);
+    const output=route(format, exportFixture.directives.map(d=>d.id));
+    assert.equal(ctx.el('#file').textContent, path);
+    assert.equal(output, [header,
+      '', '## Basics', '', '- Preserve line endings.', '- Use the usual formatting.',
+      '', '## Checks', '', '- Run the local checks.', '- Review generated files.', ''
+    ].join('\n'));
+    let download;
+    ctx.captureDownload=(...args)=>{download=args};
+    vm.runInContext('dl=captureDownload', ctx);
+    ctx.el('#adl').onclick();
+    assert.deepEqual(download, [path.split('/').at(-1), output, 'text/markdown']);
+  });
+}
+
+t('Agent Builder shows the CLAUDE.md warning only above 200 lines',()=>{
+  const directives=Array.from({length:197}, (_,i)=>directive(`check-${i}`,'Checks','must',`Check ${i}.`));
+  const {ctx, route}=agentsView({...DD, categories:['Checks'], directives});
+  const warn=ctx.el('#warn');
+  const ids=directives.map(d=>d.id);
+  for (const lines of [199,200,201]) {
+    const output=route('claude', ids.slice(0,lines-4));
+    assert.equal(output.trimEnd().split('\n').length, lines);
+    assert.equal(warn.hidden, lines<=200, `${lines} lines`);
+  }
+  assert.match(warn.textContent, /\bCLAUDE\.md\b.*\b201\b/);
+  assert.equal(route('agents', ids).trimEnd().split('\n').length, 201);
+  assert.equal(warn.hidden, true);
+});
 
 if(!process.exitCode)console.log(`${n} tests passed`);

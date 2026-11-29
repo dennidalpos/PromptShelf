@@ -71,6 +71,12 @@ node tools/check-sources.mjs  # every source URL answers 2xx
 
 To add a language: create `i18n/<lang>.json`, add the code to `LANGS` in `js/core.js` and an `<option>` to `#lg` in `index.html`.
 
+## Windsurf and Devin rules
+
+- **Windsurf Cascade** reads the exported rule at `.windsurf/rules/directives.md`. Its `trigger: always_on` frontmatter makes it active for every prompt. [Windsurf Cascade rules](https://github.com/Windsurf-Samples/cascade-customizations-catalog#rules)
+- **Devin CLI and Devin Local** import the Windsurf rule by default. For a Devin-native rule, save the same Markdown file under `.devin/rules/`. [Devin CLI rules](https://docs.devin.ai/cli/extensibility/rules.md) · [Devin Local rules](https://docs.devin.ai/desktop/devin-local/customizations#rules)
+- **Devin Cloud** documents root-level `AGENTS.md` as the repository instruction file. Choose the `AGENTS.md` export for this setup. [AGENTS.md for Devin](https://docs.devin.ai/onboard-devin/agents-md)
+
 ## Sources and license
 
 Every card cites an official standard, regulator or product documentation (tier 1 or 2) and the section used; see [SOURCES.md](SOURCES.md). Agent builder directives are sourced in `data/directives.json`.

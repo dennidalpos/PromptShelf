@@ -86,7 +86,7 @@
 "fmtNote_gemini":"Salva come GEMINI.md nella radice del progetto (o ~/.gemini/GEMINI.md per tutti i progetti). I file trovati vengono concatenati; dividi i file grandi con import @file.md e controllali con /memory show.",
 "fmtNote_copilot":"Salva come .github/copilot-instructions.md. Tienilo breve e di applicazione generale; le regole per percorso vanno in .github/instructions/*.instructions.md con il frontmatter applyTo.",
 "fmtNote_cursor":"Salva come .cursor/rules/directives.mdc: il frontmatter alwaysApply: true lo applica a ogni richiesta. Cursor consiglia regole focalizzate e sotto le 500 righe.",
-"fmtNote_windsurf":"Salva come .windsurf/rules/directives.md con trigger: always_on. Le docs Devin/Windsurf preferiscono .devin/rules/ e leggono ancora .windsurf/rules/ e il vecchio .windsurfrules.",
+"fmtNote_windsurf":"Per Windsurf, salva come .windsurf/rules/directives.md con trigger: always_on. Anche Devin CLI e Devin Local importano questo file e preferiscono .devin/rules/ per le regole native. Per Devin Cloud, esporta AGENTS.md e salvalo nella radice del repository.",
 "fmtNote_aider":"Salva come CONVENTIONS.md e caricalo con aider --read CONVENTIONS.md, oppure aggiungi read: CONVENTIONS.md a .aider.conf.yml.",
 "kind":"Tipo",
 "domain":"Ambito",
