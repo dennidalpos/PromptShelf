@@ -16,6 +16,8 @@ const server=http.createServer((req,res)=>{
  const f=path.resolve(root,'.'+p);
  let ok=(f===root||f.startsWith(root+path.sep))&&(!appOnly||allowed.test(p));
  try{ok=ok&&fs.statSync(f).isFile()}catch(e){ok=false}
+ // Browsers request this path even when the preview has no favicon.
+ if(!ok&&p==='/favicon.ico'){res.writeHead(204);return res.end()}
  if(!ok)return send(res,404,'Not found');
  res.writeHead(200,{'Content-Type':(types[path.extname(f)]||'application/octet-stream')+'; charset=utf-8','X-Content-Type-Options':'nosniff'});
  if(req.method==='HEAD')return res.end();

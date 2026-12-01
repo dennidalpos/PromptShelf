@@ -81,6 +81,14 @@ try {
   socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
   await once(socket, 'open');
   cdp = connect(socket);
+  const faviconErrors = [];
+  socket.addEventListener('message', ({ data }) => {
+    const { method, params } = JSON.parse(data);
+    if (method === 'Log.entryAdded' && params.entry.level === 'error' && params.entry.url === base + 'favicon.ico') {
+      faviconErrors.push(params.entry.text);
+    }
+  });
+  await cdp('Log.enable');
 
   async function evaluate(expression) {
     const { result, exceptionDetails } = await cdp('Runtime.evaluate', {
@@ -105,6 +113,7 @@ try {
   await viewport(320);
   await cdp('Page.navigate', { url: base + '#/prompts/DAT04' });
   await ready('#f_sample');
+  assert.equal(await evaluate("fetch('/favicon.ico').then(response => response.status)"), 204);
   await evaluate(`document.querySelector('#lg').value='it';
     document.querySelector('#lg').dispatchEvent(new Event('change'))`);
   await waitFor('Italian interface', () => evaluate("document.documentElement.lang === 'it'"));
@@ -162,6 +171,7 @@ try {
   assert.equal(await evaluate('document.activeElement.id'), 'all');
   await pressEnter('#ag-jump');
   assert.equal(await evaluate('document.activeElement.id'), 'pv');
+  assert.deepEqual(faviconErrors, [], 'the local preview has no favicon console errors');
 
   await cdp('Page.navigate', { url: pathToFileURL(path.join(root, 'index.html')).href + '#/prompts/COD01' });
   await waitFor('local-file catalog', () => evaluate("location.protocol === 'file:' && document.querySelector('#det .cd')?.textContent === 'COD01'"));
