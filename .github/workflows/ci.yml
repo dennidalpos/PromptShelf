@@ -31,3 +31,5 @@ jobs:
         run: node tools/build.mjs
       - name: bundle.js must be up to date
         run: git diff --exit-code -- bundle.js
+      - name: Browser smoke tests
+        run: node tools/browser-test.mjs

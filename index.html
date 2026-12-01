@@ -13,7 +13,7 @@
 <div class="sw"><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="ac" aria-autocomplete="list" data-i18n-ph="ph" data-i18n-al="searchAl" placeholder="" autocomplete="off" aria-label=""><div id="ac" role="listbox" data-i18n-al="sugg"></div></div>
 <div class="seg" role="group" data-i18n-al="modeAl"><button id="mfill" aria-pressed="true" data-i18n="modeFill">With placeholders</button><button id="mauto" aria-pressed="false" data-i18n="modeAuto">Self-contained</button></div>
 <button id="ft" aria-expanded="false" aria-controls="flt"></button>
-<details class="exp" id="exp"><summary class="btn" data-i18n="export">Export</summary><div class="pop"><button id="dm">Markdown (.md)</button><button id="dj">JSON (.json)</button></div></details></div>
+<details class="exp" id="exp"><summary class="btn" data-i18n="export">Export</summary><div class="pop"><button id="dm">Markdown (.md)</button><button id="dj">JSON (.json)</button><button id="df" data-i18n="exportFull">JSON with sources (.json)</button></div></details></div>
 <div class="row filters" id="flt" data-bar="prompts"><select id="fc" data-i18n-al="cat"></select><select id="fm" data-i18n-al="kind"></select>
 <select id="fp" data-i18n-al="domain"></select><button id="rs" hidden data-i18n="clear">Clear filters</button></div>
 <div class="row bar2" data-bar="agents" hidden>
@@ -27,7 +27,7 @@
 <main class="ag" data-view="agents" hidden>
 <nav id="cats" data-i18n-al="agCatAl"></nav>
 <section id="dirs" data-i18n-al="agListAl"></section>
-<aside id="pv" data-i18n-al="agPrevAl">
+<aside id="pv" data-i18n-al="agPrevAl" tabindex="-1">
  <div class="bar"><span class="cd big" id="file"></span><span class="muted" id="stat"></span><span class="grow"></span>
   <label class="chk"><input type="checkbox" id="refs"> <span data-i18n="agRefs">Include references</span></label>
   <button id="acp" class="p" data-i18n="agCopy">Copy</button><button id="adl" data-i18n="agDownload">Download</button></div>
@@ -35,12 +35,17 @@
   <p class="muted" id="enNote" data-i18n="agEnNote"></p>
   <pre id="out" lang="en"></pre>
   <p id="warn" class="warn" hidden></p>
-  <h3 data-i18n="agAbout">About this format</h3>
+  <h2 class="format-heading" data-i18n="agAbout">About this format</h2>
   <p id="note"></p><p><a class="rel" id="fref" target="_blank" rel="noopener"></a></p>
  </div>
 </aside></main>
 
 <div id="toast" role="status" aria-live="polite"></div><div id="sr" class="sr" role="status" aria-live="polite"></div>
+<dialog id="copy-help" aria-labelledby="copy-label">
+ <label id="copy-label" for="copy-text" data-i18n="copyManual">Automatic copy failed. Copy the selected text manually.</label>
+ <textarea id="copy-text" rows="8" readonly></textarea>
+ <button id="copy-close" type="button" data-i18n="close">Close</button>
+</dialog>
 <script src="js/core.js"></script>
 <script src="js/template.js"></script>
 <script src="js/prompts.js"></script>

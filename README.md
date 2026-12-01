@@ -2,7 +2,7 @@
 
 Dependency-free static web app with two views:
 
-- **Prompts**: 132 ready-to-use cards in 11 domains (coding, marketing, writing, data, legal, LLM and more), searchable and filterable. Each card rests on an official source read in full; cards that need your data have fields that build the finished prompt, or a self-contained mode where the model asks for the data.
+- **Prompts**: 150 ready-to-use cards in 11 domains (coding, marketing, writing, data, legal, LLM and more), searchable and filterable. Each card rests on an official source read in full; cards that need your data have fields that build the finished prompt, or a self-contained mode where the model asks for the data.
 - **Agent builder**: pick directives by category and get a ready file for `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, GitHub Copilot, Cursor, Windsurf or Aider.
 
 Source data is always English and is what gets copied and exported. Translations (EN, IT) only change what is displayed.
@@ -37,6 +37,8 @@ flowchart LR
 
 Routes: `#/prompts`, `#/prompts/COD01`, `#/agents?f=claude&d=id,id`. The format and selected directives live in the URL, so a configuration is a shareable link. Field values stay in the tab (`sessionStorage`), never in the link.
 
+The export menu offers Markdown, a JSON array of prompts, and **JSON with sources**. The last option includes the catalog metadata and source registry so that citations can be resolved offline.
+
 ## Layout
 
 | Path | Role |
@@ -44,12 +46,12 @@ Routes: `#/prompts`, `#/prompts/COD01`, `#/agents?f=claude&d=id,id`. The format 
 | `index.html`, `css/`, `js/` | app shell, styles, core (data, i18n, router), `template.js`, `prompts.js`, `agents.js` |
 | `data/` | canonical `prompts.json` and `directives.json` |
 | `i18n/<lang>.json` | `{ui, cat, prompts, directives}` for one language; missing entries fall back to English |
-| `tools/` | `serve`, `build`, `gen-cards`, `check-data`, `check-sources`, `fetch-source`, `test` |
+| `tools/` | `serve`, `build`, `gen-cards`, `check-data`, `check-sources`, `fetch-source`, `test`, `browser-test` |
 | `bundle.js`, `dist/`, `prompts-ready/`, `SOURCES.md` | generated, do not edit |
 
 ## Cards
 
-A card lives only in `data/prompts.json`: `code` (domain prefix + 2 digits), `domain`, `category`, `kind`, `effect`, `summary`, `body`, `fields`, `custom`, `sources`. In `body`, `{{key}}` is replaced by a field value and `{{#key}}…{{/key}}` is kept only when that field is filled.
+A card lives only in `data/prompts.json`: `code` (domain prefix + 2 digits), `domain`, `category`, `kind`, `effect`, `summary`, `body`, `fields`, `custom`, `sources`. The catalog's optional `labels` map adds searchable topics or jurisdictions by card code. In `body`, `{{key}}` is replaced by a field value and `{{#key}}…{{/key}}` is kept only when that field is filled.
 
 ```mermaid
 flowchart LR
@@ -66,8 +68,12 @@ node tools/test.mjs           # template engine and views (stubbed DOM)
 node tools/check-data.mjs     # schema, fields, sources, i18n markup
 node tools/gen-cards.mjs      # regenerate prompts-ready/ and SOURCES.md
 node tools/build.mjs          # coverage; exit 1 on WARN
-node tools/check-sources.mjs  # every source URL answers 2xx
+node tools/browser-test.mjs   # real browser smoke tests (Node 24+, Chrome or Edge)
+node tools/check-sources.mjs  # every distinct source URL answers 2xx
 ```
+
+Set `PROMPTSHELF_BROWSER` to the browser executable if Chrome on Linux or Edge on Windows is unavailable.
+The source check verifies HTTP availability. The cited sections and claims still need editorial review.
 
 To add a language: create `i18n/<lang>.json`, add the code to `LANGS` in `js/core.js` and an `<option>` to `#lg` in `index.html`.
 

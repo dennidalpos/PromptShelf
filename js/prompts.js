@@ -8,8 +8,15 @@ const tr=p=>I18N[LANG]?.prompts?.[p.code]?.fields||{};
 const flabel=(p,f)=>f.standard?t('fldCustom'):(tr(p)[f.key]?.label??f.label);
 const fhint=(p,f)=>f.standard?t('fldCustomHint'):(tr(p)[f.key]?.hint??f.hint??'');
 const fopt=(p,f,i)=>tr(p)[f.key]?.options?.[i]??f.options[i];
+const labels=p=>(D.labels?.[p.code]||[]).map(id=>locEnum('label',id));
 /* search index: English + current language */
-function index(){D.prompts.forEach(p=>{p._h=(p.code+' '+p.summary+' '+p.category+' '+p.domain+' '+lp(p,'summary')+' '+lc(p.category)+' '+locEnum('domain',p.domain)).toLowerCase();p._b=(p.body+' '+lp(p,'body')).toLowerCase();p._s=lp(p,'summary').toLowerCase()})}
+const searchable=new Map();
+function index(){for(const p of D.prompts){
+ const summary=lp(p,'summary').toLowerCase();
+ const englishLabels=(D.labels?.[p.code]||[]).map(id=>I18N.en?.ui?.['label_'+id]??id);
+ const header=[p.code,p.summary,p.category,p.domain,summary,lc(p.category),locEnum('domain',p.domain),...labels(p),...englishLabels];
+ searchable.set(p.code,{summary,header:header.join(' ').toLowerCase(),body:(p.body+' '+lp(p,'body')).toLowerCase()});
+}}
 index();
 const cats=[...new Set(D.prompts.map(p=>p.category))];
 const kinds=['analyze','plan','create','build','review'].filter(k=>D.prompts.some(p=>p.kind===k));
@@ -23,7 +30,8 @@ const store=makeStore('pa'),vstore=makeStore('pa-fld');/* vstore: field values p
 let sel=null,kb=false;
 function score(p,q){q=q.toLowerCase().trim();if(!q)return 1;let s=0;const c=p.code.toLowerCase();
  if(c===q)return 1000;if(c.startsWith(q))s+=500;
- for(const t of q.split(/\s+/)){let m=0;if(c.includes(t))m=60;else if(p.summary.toLowerCase().includes(t)||p._s.includes(t))m=40;else if(p._h.includes(t))m=20;else if(p._b.includes(t))m=5;if(!m)return 0;s+=m}
+ const {summary,header,body}=searchable.get(p.code);
+ for(const t of q.split(/\s+/)){let m=0;if(c.includes(t))m=60;else if(p.summary.toLowerCase().includes(t)||summary.includes(t))m=40;else if(header.includes(t))m=20;else if(body.includes(t))m=5;if(!m)return 0;s+=m}
  return s}
 /* highlight on the raw text, escape each piece afterwards (so a query like "amp" never cuts an &amp; entity) */
 function hl(t,q){t=String(t);const ts=q.trim().split(/\s+/).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!ts.length)return esc(t);
@@ -38,7 +46,8 @@ function render(){const q=$('#q').value;const r=filtered(q);if(q.trim())r.sort((
  const tot=pool().length;$('#cnt').textContent=r.length===tot?t('cntAll',{n:tot}):t('cntSome',{n:r.length,t:tot});
  const grouped=!q.trim();let h='',last=null,open=false,n=0;
  for(const [p] of r){if(grouped&&p.category!==last){if(open)h+='</div>';last=p.category;n++;h+=`<div role="group" aria-labelledby="g${n}"><div class="cat" id="g${n}">${esc(lc(p.category))}</div>`;open=true}
-  h+=`<div class="it${sel===p.code?' sel':''}" data-c="${esc(p.code)}" role="option" aria-selected="${sel===p.code}" tabindex="-1"><span class="cd">${hl(p.code,q)}</span><span class="sm">${hl(lp(p,'summary'),q)}${grouped?'':`<span class="ct">${esc(lc(p.category))}</span>`}</span><span class="tags">${tagsOf(p)}</span></div>`}
+  const context=[...(grouped?[]:[lc(p.category)]),...labels(p)].join(' · ');
+  h+=`<div class="it${sel===p.code?' sel':''}" data-c="${esc(p.code)}" role="option" aria-selected="${sel===p.code}" tabindex="-1"><span class="cd">${hl(p.code,q)}</span><span class="sm">${hl(lp(p,'summary'),q)}${context?`<span class="ct">${hl(context,q)}</span>`:''}</span><span class="tags">${tagsOf(p)}</span></div>`}
  if(open)h+='</div>';
  const L=$('#list');L.setAttribute('role',h?'listbox':'region');
  L.innerHTML=h||`<p class="muted" style="padding:12px">${t('none')} <a href="#" id="nr" class="rel">${t('noneLink')}</a></p>`;
@@ -63,7 +72,7 @@ function open(code){const p=byCode[code];if(!p){home();return}
  /* localized copy of the card for the preview (labels, hints, options, body, wording); the copied text stays English */
  const saLoc=()=>({...p,body:loc('prompts',p.code,'body',p.body),fields:(p.fields||[]).map(f=>({...f,label:flabel(p,f),hint:fhint(p,f),options:f.options&&f.options.map((_,i)=>fopt(p,f,i))}))});
  const saS=()=>Object.fromEntries(['intro','req','opt','choose','custom','customHint','go','customTail','omit'].map(k=>[k,t('sa_'+k)]));
- const shown=()=>{if(auto)return showEn||!tb?TPL.standalone(p):TPL.standalone(saLoc(),saS());const v={};for(const f of FL){const x=String(vals[f.key]||'').trim();v[f.key]=x||(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
+ const shown=()=>{if(auto)return showEn||!tb?TPL.standalone(p):TPL.standalone(saLoc(),saS());const v={};for(const f of FL){const x=String(vals[f.key]||'');v[f.key]=x.trim()?x:(f.required?`‹${flabel(p,f)}›`:'')}return TPL.build({...p,body:showEn||!tb?p.body:tb},v)};
  D2.innerHTML=`<div class="bar"><button class="mo ghost" id="bk">${t('back')}</button><span class="cd big">${esc(p.code)}</span><button id="cc">${t('copyCode')}</button>${has?`<button id="ct">${t('copyTemplate')}</button>`:''}<button class="p" id="cp">${t('copyPrompt')}</button></div>
  <article class="doc in"><h2 id="dt" tabindex="-1">${esc(lp(p,'summary'))}</h2><div class="tags">${tagsOf(p)}<span class="tag">${esc(lc(p.category))}</span></div>
  ${has?`<section class="build" aria-labelledby="bh"><h3 id="bh">${t('buildH')}</h3><p class="muted">${t('buildP')}</p><form id="ff" autocomplete="off">${FL.map(f=>fieldHtml(p,f)).join('')}</form><button id="fx" class="ghost">${t('fldClear')}</button></section>`:''}
@@ -127,7 +136,8 @@ $('#det').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if
 $('#rs').onclick=()=>{$('#q').value='';['#fc','#fm','#fp'].forEach(s=>$(s).value='');$('#ac').style.display='none';render();$('#q').focus()};
 $('#ft').onclick=()=>{const o=$('#flt').classList.toggle('open');$('#ft').setAttribute('aria-expanded',o)};
 $('#dm').onclick=()=>dl('prompts-archive.md',D.prompts.map(p=>p.body.trim()).join('\n\n---\n\n'),'text/markdown');
-$('#dj').onclick=()=>dl('prompts-archive.json',JSON.stringify(D.prompts.map(({_h,_b,_s,...p})=>p),null,1),'application/json');
+$('#dj').onclick=()=>dl('prompts-archive.json',JSON.stringify(D.prompts,null,1),'application/json');
+$('#df').onclick=()=>dl('prompts-archive-with-sources.json',JSON.stringify(D,null,1),'application/json');
 const syncMode=()=>{const a=modeGet()==='auto';$('#mfill').setAttribute('aria-pressed',!a);$('#mauto').setAttribute('aria-pressed',a)};
 for(const [id,m] of [['#mfill','fill'],['#mauto','auto']])$(id).onclick=()=>{if(modeGet()===m)return;modeSet(m);syncMode();if(sel&&byCode[sel])open(sel)};
 syncMode();

@@ -5,7 +5,12 @@ let n=0;const t=(name,fn)=>{try{fn();n++}catch(e){console.error('FAIL',name,'\n'
 
 t('fills a variable',()=>assert.equal(TPL.fill('Hi {{a}}.',{a:'x'}),'Hi x.\n'));
 t('empty or missing value gives empty text',()=>assert.equal(TPL.fill('A{{a}}B{{b}}',{a:'',}),'AB\n'));
-t('values are trimmed',()=>assert.equal(TPL.fill('{{a}}',{a:'  x \n'}),'x\n'));
+t('values retain indentation, trailing spaces and blank lines',()=>{
+ const text='    one  \n\n\n    two  ';
+ assert.equal(TPL.fill('Sample:\n{{a}}\nEnd',{a:text}),`Sample:\n${text}\nEnd\n`);
+ assert.equal(TPL.fill('{{a}}',{a:'  x \n'}),'  x \n\n');
+ assert.equal(TPL.fill('A\n{{#a}}{{a}}\n{{/a}}B',{a:'  \n'}),'A\nB\n');
+});
 t('optional block kept when filled',()=>assert.equal(TPL.fill('A\n{{#b}}Goal: {{b}}\n{{/b}}C',{b:'g'}),'A\nGoal: g\nC\n'));
 t('optional block dropped when empty',()=>assert.equal(TPL.fill('A\n{{#b}}Goal: {{b}}\n{{/b}}C',{}),'A\nC\n'));
 t('a value is never re-interpreted',()=>assert.equal(TPL.fill('{{a}} {{b}}',{a:'{{b}}',b:'x'}),'{{b}} x\n'));
@@ -18,7 +23,7 @@ t('placeholders reports vars, blocks and malformed braces',()=>{
 t('build appends custom directives only when filled and allowed',()=>{
  const c={body:'Do {{a}}.',fields:[{key:'a',required:true}],custom:true};
  assert.equal(TPL.build(c,{a:'x'}),'Do x.\n');
- assert.equal(TPL.build(c,{a:'x',custom:' be brief '}),'Do x.\n\n<custom_directives>\nbe brief\n</custom_directives>\n');
+ assert.equal(TPL.build(c,{a:'x',custom:' be brief '}),'Do x.\n\n<custom_directives>\n be brief \n</custom_directives>\n');
  assert.equal(TPL.build({...c,custom:false},{a:'x',custom:'ignored'}),'Do x.\n')});
 t('fieldsOf adds the standard field',()=>{
  assert.deepEqual(TPL.fieldsOf({fields:[{key:'a'}],custom:true}).map(f=>f.key),['a','custom']);assert.deepEqual(TPL.fieldsOf({fields:[{key:'a'}]}).map(f=>f.key),['a']);assert.deepEqual(TPL.fieldsOf({}).length,0)});
@@ -56,6 +61,20 @@ t('i18n: falls back to English, then to the key',()=>{
 t('prompts view: boots on the real catalog and opens every card, in both modes',()=>{
  for(const mode of ['fill','auto']){const c=mkCtx(['js/core.js','js/template.js']);c.localStorage.getItem=k=>k==='pa-mode'?mode:null;vm.runInContext(rd('js/prompts.js'),c);
   const v=vm.runInContext('App.factories.prompts[0]',c)(clone(PD));for(const p of PD.prompts)v.route(p.code);v.route('NOPE00');v.relang()}});
+
+t('prompt JSON exports keep the old array and offer a complete catalog separately',()=>{
+ const ctx=mkCtx(['js/core.js','js/template.js','js/prompts.js']);
+ const captured=[];
+ ctx.captureDownload=(name,text)=>captured.push([name,JSON.parse(text)]);
+ vm.runInContext('dl=captureDownload',ctx);
+ vm.runInContext('App.factories.prompts[0]',ctx)(clone(PD));
+ ctx.el('#dj').onclick();ctx.el('#df').onclick();
+ assert.deepEqual(captured,[
+  ['prompts-archive.json',PD.prompts],['prompts-archive-with-sources.json',PD]
+ ]);
+ for(const p of captured[1][1].prompts)
+  for(const source of p.sources)assert.ok(captured[1][1].sources[source.id]);
+});
 function searchView(prompts, translations={}) {
   const ctx=mkCtx(['js/core.js','js/template.js','js/prompts.js']);
   const query=ctx.el('#q');

@@ -12,6 +12,16 @@ for(const c of dup(codes))err('duplicate prompt code '+c);for(const c of dup(ids
 for(const d of dup(PD.domains))err('duplicate domain '+d);
 for(const d of PD.domains)if(!/^[a-z]{3}$/.test(d))err('bad domain id '+d);
 
+/* explicit topic or jurisdiction labels shown alongside a card's category */
+const ui=rd('i18n/en.json').ui;
+for(const [code,labels] of Object.entries(PD.labels||{})){
+ if(!codes.includes(code))err('labels for unknown prompt '+code);
+ if(!Array.isArray(labels)||!labels.length){err(code+': labels must be a non-empty array');continue}
+ if(dup(labels).length)err(code+': duplicate labels');
+ for(const label of labels)
+  if(typeof label!=='string'||!Object.hasOwn(ui,'label_'+label))err(code+': unknown label '+String(label));
+}
+
 /* sources registry */
 for(const [k,s] of Object.entries(PD.sources)){
  if(!s.title||!s.publisher)err(`source ${k}: title and publisher are required`);

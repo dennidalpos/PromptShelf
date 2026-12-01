@@ -6,6 +6,8 @@ Every card is written from a page that was read in full on the date shown, and r
 
 | Source | Publisher | Tier | Read | Cards |
 |---|---|---|---|---|
+| [Change a document's color profile](https://helpx.adobe.com/photoshop/desktop/adjust-color/color-profiles/change-a-documents-color-profile.html) | Adobe Photoshop Help | 1 | 2026-12-01 | IMG16 |
+| [Image size, resolution, and resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) | Adobe Photoshop Help | 1 | 2026-12-01 | IMG15 |
 | [AGENTS.md](https://agents.md/) | AGENTS.md, stewarded by the Agentic AI Foundation | 1 | 2026-11-28 | COD02 |
 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | 1 | 2026-11-28 | LLM02 |
 | [Define success criteria and build evaluations](https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests) | Anthropic (Claude Platform Docs) | 1 | 2026-11-28 | LLM03 |
@@ -15,6 +17,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [C2PA and Content Credentials Explainer](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | C2PA | 1 | 2026-11-28 | IMG04 |
 | [Cochrane Handbook, Chapter 14](https://training.cochrane.org/handbook/current/chapter-14) | Cochrane | 1 | 2026-11-28 | RES03 |
 | [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) | conventionalcommits.org | 1 | 2026-11-28 | COD03 |
+| [Recommended practices for attribution](https://wiki.creativecommons.org/Recommended_practices_for_attribution) | Creative Commons | 1 | 2026-12-01 | IMG14 |
 | [dbt documentation: Add data tests to your DAG](https://docs.getdbt.com/docs/build/data-tests) | dbt Labs | 1 | 2026-11-28 | DAT09 |
 | [Explanation](https://diataxis.fr/explanation/) | Diátaxis | 2 | 2026-11-28 | WRI02 |
 | [How-to guides](https://diataxis.fr/how-to-guides/) | Diátaxis | 2 | 2026-11-28 | WRI02, WRI03 |
@@ -24,9 +27,14 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Plain language guide: Principles](https://digital.gov/guides/plain-language/principles/) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
 | [Plain language guide: Writing](https://digital.gov/guides/plain-language/writing) | Digital.gov (U.S. General Services Administration) | 1 | 2026-11-28 | WRI01 |
 | [Discord Community Guidelines](https://discord.com/guidelines) | Discord | 1 | 2026-11-28 | SOC11, SOC12 |
-| [Principles of the GDPR](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en) | European Commission | 1 | 2026-11-28 | LEG04 |
+| [Vertical Stacking as the Relational Model Intended: UNION ALL BY NAME](https://duckdb.org/2025/01/10/union-by-name) | DuckDB | 1 | 2026-12-01 | DAT16 |
+| [Principles of the GDPR](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en) | European Commission | 1 | 2026-11-28 | LEG04, LEG15 |
 | [Article 50: Transparency obligations for providers and deployers of certain AI systems](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) | European Commission, AI Act Service Desk | 1 | 2026-11-28 | LLM04 |
+| [Be compliant: Data Protection Impact Assessments](https://www.edpb.europa.eu/sme/be-compliant/be-compliant_en) | European Data Protection Board | 1 | 2026-12-01 | LEG14 |
 | [Data breaches: Data protection guide for small business](https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en) | European Data Protection Board | 1 | 2026-11-28 | LEG05 |
+| [Data controller or data processor](https://www.edpb.europa.eu/sme/learn-the-basics/data-controller-or-data-processor_en) | European Data Protection Board | 1 | 2026-12-01 | LEG16 |
+| [International data transfers](https://www.edpb.europa.eu/sme/be-compliant/international-data-transfers_en) | European Data Protection Board | 1 | 2026-12-01 | LEG17 |
+| [Right of access: how to implement it](https://www.edpb.europa.eu/system/files/documents/2025-09/right-of-access-guidelines-summary_en.pdf) | European Data Protection Board | 1 | 2026-12-01 | LEG13 |
 | [Data Breach – Violazioni di dati personali](https://www.garanteprivacy.it/data-breach) | Garante per la protezione dei dati personali | 1 | 2026-11-28 | LEG05 |
 | [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | GitHub Docs | 1 | 2026-11-28 | COD09 |
 | [Cross-references and linking](https://developers.google.com/style/link-text) | Google developer documentation style guide | 1 | 2026-11-28 | WRI07 |
@@ -37,6 +45,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Timeless documentation](https://developers.google.com/style/timeless-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI11 |
 | [Voice and tone](https://developers.google.com/style/tone) | Google developer documentation style guide | 1 | 2026-11-28 | WRI09 |
 | [Write inclusive documentation](https://developers.google.com/style/inclusive-documentation) | Google developer documentation style guide | 1 | 2026-11-28 | WRI08 |
+| [QUERY function](https://support.google.com/docs/answer/3093343?hl=en) | Google Docs Editors Help | 1 | 2026-12-01 | DAT17 |
 | [Handling pushback in code reviews](https://google.github.io/eng-practices/review/reviewer/pushback.html) | Google Engineering Practices | 1 | 2026-11-29 | COD12 |
 | [How to write code review comments](https://google.github.io/eng-practices/review/reviewer/comments.html) | Google Engineering Practices | 1 | 2026-11-29 | COD10 |
 | [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) | Google Engineering Practices | 2 | 2026-11-28 | COD07 |
@@ -52,6 +61,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Influencing Title Links in Google Search](https://developers.google.com/search/docs/appearance/title-link) | Google Search Central | 1 | 2026-11-28 | MKT03 |
 | [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) | Google Search Central | 1 | 2026-11-28 | MKT09 |
 | [SEO link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | Google Search Central | 1 | 2026-11-28 | MKT07 |
+| [Spam policies for Google web search – Site reputation policy](https://developers.google.com/search/docs/essentials/spam-policies) | Google Search Central | 1 | 2026-12-01 | MKT13 |
 | [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) | Google Search Central | 1 | 2026-11-29 | MKT12 |
 | [URL structure best practices for Google Search](https://developers.google.com/search/docs/crawling-indexing/url-structure) | Google Search Central | 1 | 2026-11-28 | MKT08 |
 | [Being On-Call (Site Reliability Engineering book, chapter 11)](https://sre.google/sre-book/being-on-call/) | Google SRE | 1 | 2026-11-29 | BIZ11 |
@@ -83,7 +93,9 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Evolutionary Database Design](https://martinfowler.com/articles/evodb.html) | Martin Fowler and Pramod Sadalage | 2 | 2026-11-28 | DAT01 |
 | [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/) | Nielsen Norman Group | 2 | 2026-11-28 | WRI04 |
 | [NIST AI RMF Playbook: Govern](https://airc.nist.gov/airmf-resources/playbook/govern/) | NIST | 1 | 2026-11-28 | BIZ05 |
+| [Histogram (1.3.3.14)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda33e.htm) | NIST/SEMATECH e-Handbook of Statistical Methods | 1 | 2026-12-01 | DAT15 |
 | [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | OWASP Cheat Sheet Series | 1 | 2026-11-28 | COD06 |
+| [LLM03:2025 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/) | OWASP Gen AI Security Project | 1 | 2026-12-01 | LLM13 |
 | [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM01 |
 | [LLM02:2025 Sensitive Information Disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM09 |
 | [LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM05 |
@@ -92,6 +104,8 @@ Every card is written from a page that was read in full on the date shown, and r
 | [LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM11 |
 | [LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM10 |
 | [LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) | OWASP GenAI Security Project | 1 | 2026-11-28 | LLM08 |
+| [pandas.DatetimeIndex.tz_localize](https://pandas.pydata.org/docs/reference/api/pandas.DatetimeIndex.tz_localize.html) | pandas Documentation | 1 | 2026-12-01 | DAT14 |
+| [polars.DataFrame.join](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join.html) | Polars Documentation | 1 | 2026-12-01 | DAT13 |
 | [Routine Vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html) | PostgreSQL Documentation | 1 | 2026-11-29 | DAT11 |
 | [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) | PostgreSQL Documentation | 1 | 2026-11-29 | DAT10 |
 | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | PostgreSQL Documentation | 1 | 2026-11-28 | DAT02 |
@@ -101,6 +115,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [PostgreSQL documentation: 11.8. Partial Indexes](https://www.postgresql.org/docs/current/indexes-partial.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT07 |
 | [PostgreSQL documentation: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | PostgreSQL Global Development Group | 1 | 2026-11-28 | DAT08 |
 | [Semantic Versioning 2.0.0](https://semver.org/) | semver.org | 1 | 2026-11-28 | COD05 |
+| [More ways to spot, shape and understand AI-generated content](https://newsroom.tiktok.com/more-ways-to-spot-shape-and-understand-ai-content?lang=en) | TikTok Newsroom | 1 | 2026-12-01 | SOC13 |
 | [Advertising FAQs: A Guide for Small Business](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business) | U.S. Federal Trade Commission | 1 | 2026-11-29 | LEG11 |
 | [Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP03 |
 | [Businessperson's Guide to Federal Warranty Law](https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law) | U.S. Federal Trade Commission | 1 | 2026-11-28 | SUP05, SUP06, SUP07 |
@@ -117,6 +132,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Start with Security: A Guide for Business](https://www.ftc.gov/business-guidance/resources/start-security-guide-business) | U.S. Federal Trade Commission | 1 | 2026-11-28 | LEG09 |
 | [The Consumer Reviews and Testimonials Rule: Questions and Answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) | U.S. Federal Trade Commission | 1 | 2026-11-28 | MKT06, SUP01 |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | W3C | 1 | 2026-11-28 | DAT05 |
+| [SVG 1.1: Coordinate Systems, Transformations and Units](https://www.w3.org/TR/SVG11/coords.html#PreserveAspectRatioAttribute) | W3C | 1 | 2026-12-01 | IMG17 |
 | [Understanding Success Criterion 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) | W3C WAI | 1 | 2026-11-29 | IMG11 |
 | [Understanding Success Criterion 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | W3C WAI | 1 | 2026-11-29 | IMG10 |
 | [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | W3C WAI | 1 | 2026-11-28 | IMG09 |
@@ -131,6 +147,7 @@ Every card is written from a page that was read in full on the date shown, and r
 | [Images of Text](https://www.w3.org/WAI/tutorials/images/textual/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG06 |
 | [Informative Images](https://www.w3.org/WAI/tutorials/images/informative/) | W3C Web Accessibility Initiative | 1 | 2026-11-28 | IMG01 |
 | [Writing for Web Accessibility: Tips for Getting Started](https://www.w3.org/WAI/tips/writing/) | W3C Web Accessibility Initiative | 1 | 2026-11-29 | WRI12 |
+| [Serve responsive images](https://web.dev/articles/serve-responsive-images) | web.dev (Google) | 1 | 2026-12-01 | IMG13 |
 | [Copyright on YouTube](https://support.google.com/youtube/answer/2797466) | YouTube Help | 1 | 2026-11-28 | SOC10 |
 | [Impersonation policy](https://support.google.com/youtube/answer/2801947) | YouTube Help | 1 | 2026-11-28 | SOC09 |
 | [Spam policy](https://support.google.com/youtube/answer/2801973?hl=en-eu) | YouTube Help | 1 | 2026-11-28 | SOC03 |

@@ -29,8 +29,21 @@ function applyStatic(){document.documentElement.lang=LANG;document.title=t(docum
  const lg=$('#lg');if(lg)lg.value=LANG}
 
 /* ---- UI helpers ---- */
-function copy(text,msg){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();document.execCommand('copy');a.remove()});toast(msg)}
-let tt;function toast(m){const e=$('#toast');e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1400)}
+async function copy(text,msg){
+ try{await navigator.clipboard.writeText(text);toast(msg);return}catch{}
+ const active=document.activeElement,field=document.createElement('textarea');
+ field.value=text;field.readOnly=true;field.className='sr';document.body.append(field);
+ let copied=false;
+ try{field.select();copied=document.execCommand('copy')}catch{}
+ finally{field.remove();active?.focus()}
+ if(copied){toast(msg);return}
+ toast('');
+ const dialog=$('#copy-help'),manual=$('#copy-text');
+ manual.value=text;
+ if(!dialog.open)dialog.showModal();
+ manual.select();
+}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.style.opacity=m?1:0;clearTimeout(tt);if(m)tt=setTimeout(()=>e.style.opacity=0,1400)}
 function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();
  const x=$('#exp');if(x)x.open=false;toast(t('tDl',{n:name}))}
 /* prompt mode: 'fill' (user fills placeholders) | 'auto' (self-contained, the model asks for the data) */
@@ -57,6 +70,7 @@ function route(){const r=parseHash();
   window.dispatchEvent(new Event('resize'))}
  App.views[r.view].route(r.arg,r.params)}
 async function boot(){
+ $('#copy-close').onclick=()=>$('#copy-help').close();
  await loadLang();
  App.data.prompts=await loadJSON('data/prompts.json');App.data.directives=await loadJSON('data/directives.json');
  for(const [name,[f,key]] of Object.entries(App.factories))App.views[name]=f(App.data[key]);
