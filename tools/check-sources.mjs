@@ -11,18 +11,30 @@ function add(source,id){
 }
 for(const [k,[,url]] of Object.entries(rd('../data/directives.json').sources))add(url,'d:'+k);
 for(const [k,s] of Object.entries(rd('../data/prompts.json').sources))add(s.url,'p:'+k);
-let bad=0;
+// Hosts that answer automated requests with 403/404 although the page exists (bot protection).
+// Their failures are listed as skipped, to check in a browser, and do not fail the run.
+const BOT_BLOCKED=new Set(['www.ftc.gov','helpx.adobe.com']);
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+async function get(url,agent){
+ const response=await fetch(url,{redirect:'follow',headers:{'user-agent':agent,'accept':'text/html,application/xhtml+xml,*/*','accept-language':'en'},signal:AbortSignal.timeout(15000)});
+ await response.body?.cancel();
+ return response;
+}
+let bad=0,skipped=0;
 const pending=urls.entries();
 async function worker(){
  for(const [url,ids] of pending){
   try{
-   const response=await fetch(url,{redirect:'follow',headers:{'user-agent':'Mozilla/5.0 source-check'},signal:AbortSignal.timeout(15000)});
-   await response.body?.cancel();
+   let response=await get(url,'Mozilla/5.0 source-check');
+   // Some sites refuse the short agent but answer a browser one; others refuse the browser one.
+   if(!response.ok)response=await get(url,UA);
    if(response.ok)continue;
+   if([403,404].includes(response.status)&&BOT_BLOCKED.has(new URL(url).hostname)){skipped++;console.log('SKIP',response.status,'(bot protection; check in a browser)',ids.join(', '),url);continue}
    bad++;console.log('FAIL',response.status,ids.join(', '),url);
   }catch(e){bad++;console.log('FAIL',e.message,ids.join(', '),url)}
  }
 }
 await Promise.all(Array.from({length:8},worker));
-console.log(bad?`${bad} of ${urls.size} source URLs failed`:`all ${urls.size} source URLs OK`);
+const note=skipped?`, ${skipped} skipped behind bot protection`:'';
+console.log(bad?`${bad} of ${urls.size} source URLs failed${note}`:`all ${urls.size} source URLs OK${note}`);
 process.exitCode=bad?1:0;
