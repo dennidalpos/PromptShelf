@@ -13,7 +13,7 @@ for(const [k,[,url]] of Object.entries(rd('../data/directives.json').sources))ad
 for(const [k,s] of Object.entries(rd('../data/prompts.json').sources))add(s.url,'p:'+k);
 // Hosts that answer automated requests with 403/404 although the page exists (bot protection).
 // Their failures are listed as skipped, to check in a browser, and do not fail the run.
-const BOT_BLOCKED=new Set(['www.ftc.gov','helpx.adobe.com']);
+const BOT_BLOCKED=new Set(['www.ftc.gov','helpx.adobe.com','www.icmje.org']);
 const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 async function get(url,agent){
  const response=await fetch(url,{redirect:'follow',headers:{'user-agent':agent,'accept':'text/html,application/xhtml+xml,*/*','accept-language':'en'},signal:AbortSignal.timeout(15000)});
